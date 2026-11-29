@@ -1,3 +1,21 @@
+import type { ImageMetadata } from 'astro';
+import zoom1 from '@/assets/images/zoom-1.jpg';
+import zoom2 from '@/assets/images/zoom-2.jpg';
+import zoom3 from '@/assets/images/zoom-3.jpg';
+import zoom4 from '@/assets/images/zoom-4.jpg';
+import zoom5 from '@/assets/images/zoom-5.jpg';
+import zoom6 from '@/assets/images/zoom-6.jpg';
+
+// The six photos that swap while the scroll-zoom section opens up.
+export const zoomImages: { src: ImageMetadata; alt: string }[] = [
+  { src: zoom1, alt: 'A glowing open door in a dark field at dusk' },
+  { src: zoom2, alt: 'Two hands meeting in a handshake under a blue sky' },
+  { src: zoom3, alt: 'Two people in knit sweaters against a deep blue sky' },
+  { src: zoom4, alt: 'Silhouette of a person in profile against a blue sky' },
+  { src: zoom5, alt: 'A single white cloud in a calm blue sky' },
+  { src: zoom6, alt: 'Blue sports court with white lines behind a chain-link fence' },
+];
+
 export const heroMeta = ['Every business has a shopfront. We build its online version.', 'Brand · Web · SEO · AI agents', 'EU-based & remote · Booking from January 2027'];
 
 export const hero = {
@@ -54,9 +72,9 @@ export const plans = [
     name: 'Full-service',
     term: 'Ongoing',
     price: '€590',
-    per: 'per month, 12-month plan',
+    per: 'per month',
     text: 'Everything we do, including an AI assistant, so you can focus on running the business.',
-    features: ['Everything in Growth', 'AI chat and booking assistant', 'Monthly SEO work and reports', 'Unlimited small updates', 'Priority support'],
+    features: ['Everything in Growth', 'AI chat and booking assistant', 'Monthly SEO work and reports', 'Unlimited small updates', 'Priority support, 12-month plan'],
     cta: 'Book a free call',
     featured: false,
   },

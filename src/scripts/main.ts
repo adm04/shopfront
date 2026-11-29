@@ -9,6 +9,7 @@ import { initKineticWordmarks } from './kinetic-wordmark';
 import { initBlockReveals, initImageReveals, initReveals, initTextReveals } from './reveals';
 import { initChromeBlob, initExpandMedia, initHeroMeta } from './hero';
 import { initServicesPreview } from './services-preview';
+import { initZoomReveal } from './zoom-reveal';
 import { initCardParallax } from './card-parallax';
 import { initPixelEdges, initProcessLines } from './process';
 import { initQuoteDeck } from './quote-deck';
@@ -41,5 +42,6 @@ if (!prefersReducedMotion()) {
 }
 initChromeBlob();
 initExpandMedia();
+initZoomReveal();
 initPixelEdges();
 initProcessLines();

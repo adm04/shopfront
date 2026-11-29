@@ -9,7 +9,8 @@
   --color-cobalt-deep: #0b0b0b; /* matte black, kept for the Process and CTA bands */
   --color-cobalt-line: #5f8bbf;
   --color-sky: #78a2d2; /* Vista Blue: accent on dark sections only (fails contrast on white) */
-  --color-mindaro: #feffaf; /* Mindaro: fills behind dark text, highlights on dark */
+  --color-mindaro: #feffaf;
+  --color-court: #1c5aa5; /* deep blue band: white text 6.9:1, Mindaro 6.6:1 */ /* Mindaro: fills behind dark text, highlights on dark */
   --color-line: #dcdbd7;
   --color-bone: #e6e5dd;
   --color-fog: #f6f6f6;

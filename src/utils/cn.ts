@@ -1,7 +1,7 @@
 import { clsx, type ClassValue } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 
-const themeColors = ['ink', 'muted', 'cobalt', 'cobalt-text', 'mindaro', 'cobalt-deep', 'cobalt-line', 'sky', 'line', 'bone', 'fog', 'paper'] as const;
+const themeColors = ['ink', 'muted', 'cobalt', 'cobalt-text', 'mindaro', 'court', 'cobalt-deep', 'cobalt-line', 'sky', 'line', 'bone', 'fog', 'paper'] as const;
 
 const isThemeColor = (value: string) => themeColors.some((c) => value === c || value.startsWith(`${c}/`));
 
