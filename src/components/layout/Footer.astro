@@ -5,7 +5,7 @@ import KineticWordmark from '@/components/ui/KineticWordmark.astro';
 import LiveClock from '@/components/ui/LiveClock.astro';
 import { CITY, EMAIL, FOOTER_LINKS, SOCIAL_LINKS } from '@/data/site';
 import { withBase } from '@/utils/url';
-import shipped from '@/assets/images/work-signal.jpg';
+import shipped from '@/assets/images/work-night-and-day-dentist.jpg';
 ---
 
 <footer class="bg-cobalt text-ink" data-cursor="Shopfront">
@@ -46,11 +46,11 @@ import shipped from '@/assets/images/work-signal.jpg';
         </ul>
         <div class="flex flex-col gap-[14px]">
           <p class="tag">Recently shipped</p>
-          <a href={withBase('/work/project-1')} class="relative block h-[220px] overflow-hidden" data-img-reveal>
-            <Image src={shipped} alt="[Recent project image]" widths={[400, 800]} sizes="(min-width: 1440px) 400px, (min-width: 810px) 320px, 100vw" class="size-full object-cover" />
+          <a href={withBase('/work/night-and-day-emergency-dentist')} class="relative block h-[220px] overflow-hidden" data-img-reveal>
+            <Image src={shipped} alt="Night & Day Emergency Dentist website" widths={[400, 800]} sizes="(min-width: 1440px) 400px, (min-width: 810px) 320px, 100vw" class="size-full object-cover object-top" />
             <span class="type-label absolute inset-x-3 bottom-3 flex justify-between">
-              <span>[Project 1 name]</span>
-              <span>[Year]</span>
+              <span class="bg-paper px-1.5 py-0.5">Night & Day Emergency Dentist</span>
+              <span class="bg-paper px-1.5 py-0.5">Dental</span>
             </span>
           </a>
         </div>

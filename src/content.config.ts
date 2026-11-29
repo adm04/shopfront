@@ -9,7 +9,11 @@ const projects = defineCollection({
       title: z.string(),
       order: z.number(),
       sector: z.string(),
-      year: z.string(),
+      // Slug from src/data/industries.ts; links the project to that industry page.
+      industry: z.string().optional(),
+      location: z.string(),
+      url: z.url(),
+      year: z.string().optional(),
       summary: z.string(),
       services: z.string(),
       client: z.string(),
@@ -18,8 +22,9 @@ const projects = defineCollection({
       coverAlt: z.string(),
       challenge: z.string(),
       approach: z.string(),
-      results: z.array(z.object({ value: z.string(), label: z.string() })).length(3),
-      gallery: z.array(z.object({ src: image(), alt: z.string() })).length(2),
+      // Only add real, client-approved numbers. Empty lists hide the section.
+      results: z.array(z.object({ value: z.string(), label: z.string() })).max(3).default([]),
+      gallery: z.array(z.object({ src: image(), alt: z.string() })).max(2).default([]),
     }),
 });
 

@@ -152,4 +152,60 @@ export const industries: {
       { question: 'Can you help with Instagram too?', answer: '[Answer: in scope or not?]' },
     ],
   },
+  {
+    slug: 'fitness',
+    name: 'Gyms & fitness studios',
+    card: 'Class pages and free-trial sign-ups that turn browsers into members.',
+    description: 'Websites, local SEO and lead capture for gyms and fitness studios. Fill your classes and sign up more members.',
+    hero: {
+      lines: ['More trials,', 'more members.'],
+      intro: 'We build gym and studio websites that show off your classes, prove you get results and make booking a free trial easy.',
+    },
+    pains: [
+      'People can’t tell which classes you run, or when.',
+      'Trial requests come in by DM and get lost.',
+      'You have great reviews, but nobody sees them on your site.',
+      'With more than one branch, people don’t know which is closest.',
+    ],
+    builds: [
+      { title: 'Free-trial sign-up', text: 'A short form or popup that books the first visit and sends it straight to you.' },
+      { title: 'Class & timetable pages', text: 'Every class explained, with times, levels and who it’s for.' },
+      { title: 'Branch pages with maps', text: 'One page per location, with directions, hours and photos.' },
+      { title: 'WhatsApp & call buttons', text: 'One tap to ask a question, the way your members already talk to you.' },
+    ],
+    services: ['websites', 'seo', 'ai-agents', 'brand-design'],
+    faqs: [
+      { question: 'Can people book a trial online?', answer: 'Yes. A trial form or booking tool sends every request to your phone or inbox.' },
+      { question: 'Can it show our class timetable?', answer: 'Yes, and your team can update it without calling us.' },
+      { question: 'We have several branches. Is that a problem?', answer: 'No. Each branch gets its own page, so it can show up in local searches.' },
+    ],
+  },
+  {
+    slug: 'education',
+    name: 'Colleges & tuition centres',
+    card: 'Course pages and easy enrolment that parents and students trust.',
+    description: 'Websites, local SEO and enrolment forms for colleges, schools and tuition centres. More enquiries, assessments and applications.',
+    hero: {
+      lines: ['More enquiries,', 'more enrolments.'],
+      intro: 'We build education websites that earn parents’ and students’ trust and make it easy to book an assessment or apply.',
+    },
+    pains: [
+      'Parents can’t quickly see what you teach and who it’s for.',
+      'Your accreditations and results are buried.',
+      'Enquiries come in by phone only, during office hours.',
+      'Students can’t find out how to apply.',
+    ],
+    builds: [
+      { title: 'Course pages', text: 'One clear page per course or subject, with levels, timings and fees.' },
+      { title: 'Book an assessment or apply', text: 'Simple forms that work on a phone, any time of day.' },
+      { title: 'Trust up front', text: 'Ofsted, accreditations and parent or student reviews where people look first.' },
+      { title: 'AI enquiry assistant', text: 'Answers common questions about courses, fees and dates, and passes leads to your team.' },
+    ],
+    services: ['websites', 'seo', 'ai-agents', 'hosting-maintenance'],
+    faqs: [
+      { question: 'Can parents book a free assessment online?', answer: 'Yes. The form collects the child’s age, subject and availability, and sends it to you.' },
+      { question: 'Can you add our accreditations and reviews?', answer: 'Yes. We put them where parents and students look first.' },
+      { question: 'Can our staff update course details?', answer: 'Yes. Courses, dates and fees are easy to edit.' },
+    ],
+  },
 ];

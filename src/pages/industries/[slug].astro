@@ -8,12 +8,15 @@ import { industries } from '@/data/industries';
 import { services } from '@/data/services';
 import { SITE_NAME, SITE_URL } from '@/utils/seo';
 import { withBase } from '@/utils/url';
+import { getCollection } from 'astro:content';
+import ProjectCard from '@/components/ui/ProjectCard.astro';
 
 export function getStaticPaths() {
   return industries.map((industry) => ({ params: { slug: industry.slug }, props: { industry } }));
 }
 
 const { industry } = Astro.props as { industry: (typeof industries)[number] };
+const work = (await getCollection('projects', (p) => p.data.industry === industry.slug)).sort((a, b) => a.data.order - b.data.order);
 const related = industry.services.map((slug) => services.find((s) => s.slug === slug)!);
 const schema = {
   '@context': 'https://schema.org',
@@ -82,6 +85,21 @@ const schema = {
       </ul>
     </div>
   </section>
+
+  {
+    work.length > 0 && (
+      <section class="bg-fog px-2.5 py-[88px] md:px-3 md:py-28 xl:px-[15px] xl:py-[140px]" data-cursor="View project" data-cursor-zone="[data-project-card]" data-parallax>
+        <div class="mx-auto flex max-w-[1650px] flex-col gap-14">
+          <div class="px-1.5 md:px-3 xl:px-[25px]">
+            <SectionHead tag="Our work" title={`Websites we built for ${industry.name.toLowerCase()}.`} />
+          </div>
+          <div class="flex w-full flex-col gap-2.5 md:grid md:grid-cols-2 md:gap-3 xl:gap-[15px]">
+            {work.map((project) => <ProjectCard project={project} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <Faq page items={industry.faqs} class="bg-paper px-5 pb-24 md:px-8 md:pb-[120px] xl:px-10 xl:pb-40" />
   <NextStep />
