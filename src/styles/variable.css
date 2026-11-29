@@ -1,0 +1,27 @@
+@theme {
+  --font-geist: var(--font-geist-face), 'Geist', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #252320;
+  --color-muted: #6f6c67;
+  /* Accent tokens keep their original names. cobalt = Vista Blue fill (dark text only on it). */
+  --color-cobalt: #78a2d2;
+  --color-cobalt-text: #3b6aa0; /* deeper Vista Blue for accent text on light backgrounds (5.6:1) */
+  --color-cobalt-deep: #0b0b0b; /* matte black, kept for the Process and CTA bands */
+  --color-cobalt-line: #5f8bbf;
+  --color-sky: #78a2d2; /* Vista Blue: accent on dark sections only (fails contrast on white) */
+  --color-mindaro: #feffaf; /* Mindaro: fills behind dark text, highlights on dark */
+  --color-line: #dcdbd7;
+  --color-bone: #e6e5dd;
+  --color-fog: #f6f6f6;
+  --color-paper: #ffffff;
+
+  --breakpoint-md: 810px;
+  --breakpoint-lg: 1200px;
+  --breakpoint-xl: 1440px;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-swift: cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-sine: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}

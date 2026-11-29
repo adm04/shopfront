@@ -1,0 +1,37 @@
+---
+import Button from '@/components/ui/Button.astro';
+import { plans } from '@/data/home';
+
+interface Props {
+  plan: (typeof plans)[number];
+}
+
+const { plan } = Astro.props;
+---
+
+<div
+  class:list={[
+    'flex flex-1 flex-col gap-8 rounded-[2px] p-8',
+    plan.featured ? 'bg-cobalt text-ink [--hover-line:var(--color-ink)]' : 'bg-paper shadow-[inset_0_0_0_1px_var(--color-line)]',
+  ]}>
+  <div class="flex items-center justify-between gap-4">
+    <h3 class="type-h3">{plan.name}</h3>
+    <p class="type-caps">{plan.term}</p>
+  </div>
+  <div class="flex items-baseline gap-2.5">
+    <p class="type-price">{plan.price}</p>
+    <p class:list={['type-small', plan.featured ? 'text-ink' : 'text-muted']}>{plan.per}</p>
+  </div>
+  <p class:list={['type-body', plan.featured ? 'text-ink' : 'text-muted']}>{plan.text}</p>
+  <ul class:list={['hover-list line-t', plan.featured && '[--line:var(--color-cobalt-line)]']}>
+    {
+      plan.features.map((f) => (
+        <li class="hover-row type-small flex items-center gap-3 line-b py-[11px]">
+          <span class="size-[5px] shrink-0 bg-current" />
+          {f}
+        </li>
+      ))
+    }
+  </ul>
+  <Button label={plan.cta} href="/contact" variant={plan.featured ? 'light' : 'cobalt'} class="self-start" />
+</div>

@@ -1,0 +1,31 @@
+---
+import BigTitle from '@/components/ui/BigTitle.astro';
+import { industries } from '@/data/industries';
+---
+
+<section id="industries" class="bg-fog px-4 pt-10 pb-24 md:px-6 md:pb-[120px] xl:px-10 xl:pb-40" data-cursor="Industries">
+  <div class="mx-auto flex max-w-[1600px] flex-col gap-12 xl:gap-16">
+    <div class="flex flex-col items-center gap-5 md:gap-6 xl:gap-7">
+      <p class="tag">Industries we work with</p>
+      <BigTitle lines={['Built for', 'your business.']} />
+    </div>
+    <ul class="grid auto-rows-fr grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {
+        industries.map((ind, i) => (
+          <li data-reveal data-reveal-delay={(i % 3) * 0.08}>
+            <a
+              href={`/industries/${ind.slug}`}
+              class="group flex h-full flex-col gap-4 bg-paper p-7 text-ink shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors duration-300 hover:bg-mindaro focus-visible:bg-mindaro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt-text">
+              <p class="type-label text-muted">{String(i + 1).padStart(2, '0')}</p>
+              <h3 class="type-h3">{ind.name}</h3>
+              <p class="type-body flex-1 text-muted">{ind.card}</p>
+              <span class="type-small flex items-center gap-1.5">
+                See how we help <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

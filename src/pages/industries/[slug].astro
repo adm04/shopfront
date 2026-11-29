@@ -1,0 +1,87 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/shared/PageHero.astro';
+import NextStep from '@/components/sections/shared/NextStep.astro';
+import Faq from '@/components/sections/home/Faq.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import { industries } from '@/data/industries';
+import { services } from '@/data/services';
+import { SITE_NAME, SITE_URL } from '@/utils/seo';
+
+export function getStaticPaths() {
+  return industries.map((industry) => ({ params: { slug: industry.slug }, props: { industry } }));
+}
+
+const { industry } = Astro.props as { industry: (typeof industries)[number] };
+const related = industry.services.map((slug) => services.find((s) => s.slug === slug)!);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `Websites, SEO & AI for ${industry.name}`,
+  description: industry.description,
+  provider: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  audience: { '@type': 'BusinessAudience', name: industry.name },
+};
+---
+
+<BaseLayout title={`Websites for ${industry.name}`} description={industry.description} schema={schema}>
+  <PageHero tag="Industries" meta={`(${industry.name})`} lines={industry.hero.lines} intro={industry.hero.intro} />
+
+  <section class="bg-paper px-5 py-[88px] md:px-8 md:py-28 xl:px-10 xl:py-[140px]" data-cursor="Sound familiar?">
+    <div class="mx-auto flex max-w-[1600px] flex-col gap-10 lg:flex-row">
+      <div class="flex flex-col gap-5 lg:flex-1">
+        <p class="tag">Sound familiar?</p>
+        <h2 class="type-h1 max-w-[560px]" data-text-reveal="line" data-tr-blur="10" data-tr-y="28" data-tr-stagger="0.05">What holds you back online.</h2>
+      </div>
+      <ul class="line-t lg:flex-[2]" data-reveal>
+        {
+          industry.pains.map((pain, i) => (
+            <li class="flex items-start gap-4 line-b py-5">
+              <span class="type-label w-6 shrink-0 pt-1 text-muted">{String(i + 1).padStart(2, '0')}</span>
+              <span class="type-h4">{pain}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-fog px-5 py-[88px] md:px-8 md:py-28 xl:px-10 xl:py-[140px]" data-cursor="What we build">
+    <div class="mx-auto flex max-w-[1600px] flex-col gap-14">
+      <SectionHead tag="What we build" title="Built for how your customers buy." />
+      <ul class="grid auto-rows-fr grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+        {
+          industry.builds.map((b, i) => (
+            <li class="flex flex-col gap-3.5 self-start bg-paper px-7 pt-7 pb-8" data-reveal data-reveal-delay={i * 0.08}>
+              <p class="type-label text-cobalt-text">{String(i + 1).padStart(2, '0')}</p>
+              <h3 class="type-h3">{b.title}</h3>
+              <p class="type-body text-muted">{b.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-paper px-5 py-[88px] md:px-8 md:py-28 xl:px-10 xl:py-[140px]" data-cursor="Services">
+    <div class="mx-auto flex max-w-[1600px] flex-col gap-14">
+      <SectionHead tag="Services" title="What helps most." />
+      <ul class="line-t">
+        {
+          related.map((s) => (
+            <li class="line-b">
+              <a href={`/services/${s.slug}`} class="flex flex-col gap-2 py-6 md:flex-row md:items-baseline md:gap-10">
+                <h3 class="type-h3 md:flex-1">{s.title}</h3>
+                <p class="type-body text-muted md:flex-1">{s.summary}</p>
+                <span class="type-small">Learn more →</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Faq page items={industry.faqs} class="bg-paper px-5 pb-24 md:px-8 md:pb-[120px] xl:px-10 xl:pb-40" />
+  <NextStep />
+</BaseLayout>

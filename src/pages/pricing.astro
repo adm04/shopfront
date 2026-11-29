@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/shared/PageHero.astro';
+import NextStep from '@/components/sections/shared/NextStep.astro';
+import Faq from '@/components/sections/home/Faq.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import PlanCard from '@/components/ui/PlanCard.astro';
+import { included, plans } from '@/data/home';
+import { pricingPage } from '@/data/pages';
+---
+
+<BaseLayout title="Pricing" description={pricingPage.hero.intro}>
+  <PageHero {...pricingPage.hero} />
+
+  <section class="bg-paper px-5 py-[88px] md:px-8 md:py-28 xl:px-10 xl:py-[140px]" data-cursor="Pricing">
+    <div class="mx-auto flex max-w-[1600px] flex-col gap-14">
+      <SectionHead tag="Packages" title="Three ways to start." aside="[Prices exclude tax.] Every project starts with a free call to see if we’re a good fit." />
+      <div class="flex flex-col gap-6 lg:flex-row lg:gap-4" data-reveal>
+        {plans.map((plan) => <PlanCard plan={plan} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-fog px-5 py-[88px] md:px-8 md:py-28 xl:px-10 xl:py-[140px]" data-cursor="Always included">
+    <div class="mx-auto flex max-w-[1600px] flex-col gap-10 lg:flex-row">
+      <div class="flex flex-col gap-5 lg:flex-1">
+        <p class="tag">Always included</p>
+        <h2 class="type-h1 max-w-[560px]" data-text-reveal="line" data-tr-blur="10" data-tr-y="28" data-tr-stagger="0.05">
+          Whichever way you start.
+        </h2>
+      </div>
+      <ul class="line-t lg:flex-[2]" data-reveal>
+        {
+          [...included, ...pricingPage.extras].map((item, i) => (
+            <li class="flex items-start gap-4 line-b py-5">
+              <span class="type-label w-6 shrink-0 pt-1 text-muted">{String(i + 1).padStart(2, '0')}</span>
+              <span class="type-h4">{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Faq page class="bg-paper px-5 py-24 md:px-8 md:py-[120px] xl:px-10 xl:py-40" />
+  <NextStep />
+</BaseLayout>
