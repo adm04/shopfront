@@ -74,3 +74,7 @@ The dev server starts at `http://localhost:4321/shopfront/`.
 Pushing to `main` triggers [.github/workflows/deploy.yml](.github/workflows/deploy.yml), which installs dependencies, runs `npm run build`, and deploys `./dist` to GitHub Pages.
 
 If you move the site to a custom domain, update `site` and remove `base` in `astro.config.mjs`.
+
+## Image credits
+
+Homepage studio photo by [Nasik Lababan](https://unsplash.com/@nasik) on [Unsplash](https://unsplash.com/photos/-AUK3gKpV6U).
