@@ -9,6 +9,7 @@ import PlanCard from '@/components/ui/PlanCard.astro';
 import { plans, steps } from '@/data/home';
 import { services } from '@/data/services';
 import { servicesPage } from '@/data/pages';
+import { withBase } from '@/utils/url';
 ---
 
 <BaseLayout title="Services" description={servicesPage.hero.intro}>
@@ -18,7 +19,7 @@ import { servicesPage } from '@/data/pages';
     <div class="mx-auto max-w-[1600px]">
       {
         services.map((s, i) => (
-          <a href={`/services/${s.slug}`} class="flex flex-col gap-6 line-t py-12 md:flex-row md:gap-14">
+          <a href={withBase(`/services/${s.slug}`)} class="flex flex-col gap-6 line-t py-12 md:flex-row md:gap-14">
             <div class="relative h-60 overflow-clip md:h-80 md:flex-[5] xl:h-[440px]" data-img-reveal>
               <Image src={s.image} alt={s.imageAlt} widths={[600, 1200]} sizes="(min-width: 810px) 42vw, 100vw" class="absolute inset-0 size-full object-cover" />
             </div>

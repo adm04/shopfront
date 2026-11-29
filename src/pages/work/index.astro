@@ -5,6 +5,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/sections/shared/PageHero.astro';
 import NextStep from '@/components/sections/shared/NextStep.astro';
 import { workPage } from '@/data/pages';
+import { withBase } from '@/utils/url';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -18,7 +19,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         projects.map((project) => {
           const p = project.data;
           return (
-            <a href={`/work/${project.id}`} class="flex flex-col gap-7">
+            <a href={withBase(`/work/${project.id}`)} class="flex flex-col gap-7">
               <div class="cover relative h-[280px] overflow-clip md:h-[480px] xl:h-[760px]" data-cover data-img-reveal>
                 <Image src={p.cover} alt={p.coverAlt} widths={[800, 1400, 2400]} sizes="(min-width: 1440px) 1360px, 100vw" class="cover__img absolute inset-0 size-full object-cover" />
               </div>

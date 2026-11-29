@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import { withBase } from '@/utils/url';
 import brandImg from '@/assets/images/service-visual-identity.jpg';
 import webImg from '@/assets/images/service-websites.jpg';
 import hostingImg from '@/assets/images/service-brand-strategy.jpg';
@@ -122,4 +123,4 @@ export const services: {
   },
 ];
 
-export const SERVICE_LINKS = services.map((s) => ({ label: s.title, href: `/services/${s.slug}` }));
+export const SERVICE_LINKS = services.map((s) => ({ label: s.title, href: withBase(`/services/${s.slug}`) }));

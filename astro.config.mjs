@@ -4,7 +4,8 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://www.example.com', // [Your domain]
+  site: 'https://adm04.github.io',
+  base: '/shopfront',
 
   integrations: [sitemap()],
 

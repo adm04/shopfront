@@ -1,6 +1,7 @@
 ---
 import BigTitle from '@/components/ui/BigTitle.astro';
 import { industries } from '@/data/industries';
+import { withBase } from '@/utils/url';
 ---
 
 <section id="industries" class="bg-fog px-4 pt-10 pb-24 md:px-6 md:pb-[120px] xl:px-10 xl:pb-40" data-cursor="Industries">
@@ -14,7 +15,7 @@ import { industries } from '@/data/industries';
         industries.map((ind, i) => (
           <li data-reveal data-reveal-delay={(i % 3) * 0.08}>
             <a
-              href={`/industries/${ind.slug}`}
+              href={withBase(`/industries/${ind.slug}`)}
               class="group flex h-full flex-col gap-4 bg-paper p-7 text-ink shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors duration-300 hover:bg-mindaro focus-visible:bg-mindaro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt-text">
               <p class="type-label text-muted">{String(i + 1).padStart(2, '0')}</p>
               <h3 class="type-h3">{ind.name}</h3>

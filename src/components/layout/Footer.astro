@@ -4,6 +4,7 @@ import LogoMark from '@/components/ui/LogoMark.astro';
 import KineticWordmark from '@/components/ui/KineticWordmark.astro';
 import LiveClock from '@/components/ui/LiveClock.astro';
 import { CITY, EMAIL, FOOTER_LINKS, SOCIAL_LINKS } from '@/data/site';
+import { withBase } from '@/utils/url';
 import shipped from '@/assets/images/work-signal.jpg';
 ---
 
@@ -45,7 +46,7 @@ import shipped from '@/assets/images/work-signal.jpg';
         </ul>
         <div class="flex flex-col gap-[14px]">
           <p class="tag">Recently shipped</p>
-          <a href="/work/project-1" class="relative block h-[220px] overflow-hidden" data-img-reveal>
+          <a href={withBase('/work/project-1')} class="relative block h-[220px] overflow-hidden" data-img-reveal>
             <Image src={shipped} alt="[Recent project image]" widths={[400, 800]} sizes="(min-width: 1440px) 400px, (min-width: 810px) 320px, 100vw" class="size-full object-cover" />
             <span class="type-label absolute inset-x-3 bottom-3 flex justify-between">
               <span>[Project 1 name]</span>

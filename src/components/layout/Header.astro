@@ -2,15 +2,18 @@
 import LogoMark from '@/components/ui/LogoMark.astro';
 import Button from '@/components/ui/Button.astro';
 import { CITY, EMAIL, NAV_LINKS } from '@/data/site';
+import { withBase } from '@/utils/url';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const section = '/' + (path.split('/')[1] ?? '');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const relPath = base && path.startsWith(base) ? path.slice(base.length) || '/' : path;
+const section = withBase('/' + (relPath.split('/')[1] ?? ''));
 ---
 
 <header class="pointer-events-none fixed inset-x-0 top-0 z-50" data-header>
   <div class="flex items-start px-4 pt-3.5 md:px-6 md:pt-4 xl:px-10 xl:pt-5">
     <div class="header-slot pointer-events-auto flex h-[52px] flex-1 items-center" data-logo-slot>
-      <a href="/" class="flex items-center gap-2.5" aria-label="Shopfront home" data-logo>
+      <a href={withBase('/')} class="flex items-center gap-2.5" aria-label="Shopfront home" data-logo>
         <span class="logo-mark relative size-6 text-ink" data-logo-mark><LogoMark class="size-6" /></span>
         <span class="logo-word text-[20px] leading-none font-medium tracking-[-0.04em] text-ink">Shopfront</span>
       </a>

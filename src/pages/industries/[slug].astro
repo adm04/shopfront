@@ -7,6 +7,7 @@ import SectionHead from '@/components/ui/SectionHead.astro';
 import { industries } from '@/data/industries';
 import { services } from '@/data/services';
 import { SITE_NAME, SITE_URL } from '@/utils/seo';
+import { withBase } from '@/utils/url';
 
 export function getStaticPaths() {
   return industries.map((industry) => ({ params: { slug: industry.slug }, props: { industry } }));
@@ -70,7 +71,7 @@ const schema = {
         {
           related.map((s) => (
             <li class="line-b">
-              <a href={`/services/${s.slug}`} class="flex flex-col gap-2 py-6 md:flex-row md:items-baseline md:gap-10">
+              <a href={withBase(`/services/${s.slug}`)} class="flex flex-col gap-2 py-6 md:flex-row md:items-baseline md:gap-10">
                 <h3 class="type-h3 md:flex-1">{s.title}</h3>
                 <p class="type-body text-muted md:flex-1">{s.summary}</p>
                 <span class="type-small">Learn more →</span>

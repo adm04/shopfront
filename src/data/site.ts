@@ -1,7 +1,8 @@
 import { industries } from './industries';
 import { SERVICE_LINKS } from './services';
+import { withBase } from '@/utils/url';
 
-const INDUSTRY_LINKS = industries.map((i) => ({ label: i.name, href: `/industries/${i.slug}` }));
+const INDUSTRY_LINKS = industries.map((i) => ({ label: i.name, href: withBase(`/industries/${i.slug}`) }));
 
 export const MARK_RECTS = [
   [6, 2, 16, 4, 'right', 'scaleX', 0],
@@ -18,21 +19,21 @@ export const CITY = '[City]';
 export const TIME_ZONE = 'UTC';
 
 export const NAV_LINKS: { label: string; href: string; children?: { label: string; href: string }[] }[] = [
-  { label: 'Home', href: '/' },
-  { label: 'Services', href: '/services', children: SERVICE_LINKS },
-  { label: 'Industries', href: '/#industries', children: INDUSTRY_LINKS },
-  { label: 'Work', href: '/work' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Home', href: withBase('/') },
+  { label: 'Services', href: withBase('/services'), children: SERVICE_LINKS },
+  { label: 'Industries', href: withBase('/#industries'), children: INDUSTRY_LINKS },
+  { label: 'Work', href: withBase('/work') },
+  { label: 'Pricing', href: withBase('/pricing') },
+  { label: 'Contact', href: withBase('/contact') },
 ];
 
 export const FOOTER_LINKS = [
-  { label: 'Services', href: '/services' },
-  { label: 'Industries', href: '/#industries' },
-  { label: 'Work', href: '/work' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Services', href: withBase('/services') },
+  { label: 'Industries', href: withBase('/#industries') },
+  { label: 'Work', href: withBase('/work') },
+  { label: 'Pricing', href: withBase('/pricing') },
+  { label: 'About', href: withBase('/about') },
+  { label: 'Contact', href: withBase('/contact') },
 ];
 
 export const SOCIAL_LINKS = [

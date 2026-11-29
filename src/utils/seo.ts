@@ -1,3 +1,5 @@
+import { withBase } from './url';
+
 export const SITE_URL = import.meta.env.SITE ?? 'https://www.example.com';
 export const SITE_NAME = 'Shopfront';
 export const DEFAULT_TITLE = 'Shopfront | Websites, SEO & AI for Local Businesses';
@@ -13,7 +15,7 @@ export interface PageMeta {
   noindex: boolean;
 }
 
-const absolute = (path: string) => new URL(path, SITE_URL).href;
+const absolute = (path: string) => new URL(withBase(path), SITE_URL).href;
 
 export function pageMeta(
   options: { title?: string; description?: string; path?: string; image?: string; noindex?: boolean } = {},

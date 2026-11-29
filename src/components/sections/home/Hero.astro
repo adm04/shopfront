@@ -2,6 +2,7 @@
 import KineticWordmark from '@/components/ui/KineticWordmark.astro';
 import Button from '@/components/ui/Button.astro';
 import { hero, heroMeta } from '@/data/home';
+import { withBase } from '@/utils/url';
 ---
 
 <section class="relative bg-fog" data-cursor="Scroll">
@@ -35,7 +36,7 @@ import { hero, heroMeta } from '@/data/home';
         <p class="type-body text-muted">{hero.subtext}</p>
         <div class="flex flex-wrap items-center gap-6">
           <Button label="Book a free call" href="/contact" />
-          <a href="/contact?audit=1" class="text-link type-small">Get a free website audit</a>
+          <a href={withBase('/contact?audit=1')} class="text-link type-small">Get a free website audit</a>
         </div>
       </div>
     </div>
@@ -44,7 +45,7 @@ import { hero, heroMeta } from '@/data/home';
   <div class="relative h-[70vh] md:h-[80vh] xl:h-screen" data-cursor-dark data-expand>
     <div class="absolute inset-0 overflow-hidden" data-expand-frame>
       <div class="absolute inset-0 origin-center" data-expand-media>
-        <video class="absolute inset-0 size-full object-cover" src="/videos/hero.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        <video class="absolute inset-0 size-full object-cover" src={withBase('/videos/hero.mp4')} autoplay muted loop playsinline preload="metadata"></video>
       </div>
     </div>
   </div>

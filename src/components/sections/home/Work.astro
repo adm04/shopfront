@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import ProjectCard from '@/components/ui/ProjectCard.astro';
+import { withBase } from '@/utils/url';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -19,7 +20,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           <p class="text-muted">[Booking new projects from Month Year.]</p>
         </div>
       </div>
-      <a href="/work" class="text-link type-small w-max">All work →</a>
+      <a href={withBase('/work')} class="text-link type-small w-max">All work →</a>
     </div>
 
     <div class="flex w-full flex-col gap-2.5 md:grid md:grid-cols-2 md:gap-3 xl:gap-[15px]">

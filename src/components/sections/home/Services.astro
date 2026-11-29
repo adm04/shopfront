@@ -4,6 +4,7 @@ import BigTitle from '@/components/ui/BigTitle.astro';
 import Button from '@/components/ui/Button.astro';
 
 import { services } from '@/data/services';
+import { withBase } from '@/utils/url';
 
 const previews = await Promise.all(services.map((s) => getImage({ src: s.image, width: 720 })));
 ---
@@ -13,7 +14,7 @@ const previews = await Promise.all(services.map((s) => getImage({ src: s.image, 
     <div class="flex flex-col items-center gap-5 md:gap-6 xl:gap-7">
       <p class="tag">Services</p>
       <BigTitle lines={['What we', 'do for you.']} />
-      <a href="/services" class="text-link type-small">Explore services →</a>
+      <a href={withBase('/services')} class="text-link type-small">Explore services →</a>
     </div>
 
     <ul class="line-b" data-services-list>
@@ -25,7 +26,7 @@ const previews = await Promise.all(services.map((s) => getImage({ src: s.image, 
             <div class="flex flex-1 flex-col gap-3.5 xl:flex-row xl:gap-10">
               <div class="flex flex-1 gap-4 md:gap-6">
                 <p class="service-row__num type-label w-10 shrink-0 text-muted">{String(i + 1).padStart(2, '0')}</p>
-                <h3 class="service-row__title type-h2 flex-1"><a href={`/services/${s.slug}`}>{s.title}</a></h3>
+                <h3 class="service-row__title type-h2 flex-1"><a href={withBase(`/services/${s.slug}`)}>{s.title}</a></h3>
               </div>
               <div class="flex flex-1 flex-col gap-3 pl-14 md:gap-[18px] md:pl-16 xl:pt-1.5 xl:pl-0">
                 <p class="service-row__summary type-body max-w-[380px] text-muted [text-wrap:pretty]">{s.summary}</p>
