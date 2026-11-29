@@ -1,10 +1,10 @@
 import type { ImageMetadata } from 'astro';
 import { withBase } from '@/utils/url';
-import brandImg from '@/assets/images/service-visual-identity.jpg';
+import brandImg from '@/assets/images/service-brand-design.jpg';
 import webImg from '@/assets/images/service-websites.jpg';
-import hostingImg from '@/assets/images/service-brand-strategy.jpg';
-import seoImg from '@/assets/images/service-content.jpg';
-import aiImg from '@/assets/images/zoom-3.jpg';
+import hostingImg from '@/assets/images/service-hosting.jpg';
+import seoImg from '@/assets/images/service-seo.jpg';
+import aiImg from '@/assets/images/service-ai-agents.jpg';
 
 export type ServiceSlug = 'brand-design' | 'websites' | 'hosting-maintenance' | 'seo' | 'ai-agents';
 
@@ -28,7 +28,7 @@ export const services: {
     description: 'Logo, brand identity and brand guidelines for small and local businesses. Look professional everywhere customers see you.',
     tags: 'Logo · Identity · Guidelines',
     image: brandImg,
-    imageAlt: '[Image: brand design example]',
+    imageAlt: 'Brand identity example: logo, app icon and business cards',
     included: [
       'A short call to learn about your business and customers',
       'Logo design, with two rounds of changes',
@@ -48,7 +48,7 @@ export const services: {
     description: 'Website design and development for small businesses. Fast, mobile-friendly sites built to bring in calls, bookings and sales.',
     tags: 'Design · Build · Mobile-first',
     image: webImg,
-    imageAlt: '[Image: website design example]',
+    imageAlt: 'Roofing company website design on desktop',
     included: [
       'A plan for your pages, based on what your customers ask',
       'Custom design that matches your brand',
@@ -57,7 +57,7 @@ export const services: {
     ],
     deliverables: ['A live website on your own domain', 'Contact, booking or quote forms', 'A short training video for your team'],
     faqs: [
-      { question: 'How long does a website take?', answer: 'Most small business sites go live in [X–Y] weeks, depending on size and how fast we get your content.' },
+      { question: 'How long does a website take?', answer: 'Most small business sites go live in 2–6 weeks, depending on size and how fast we get your content.' },
       { question: 'Can I update the site myself?', answer: 'Yes. You can change text, photos and prices without calling us.' },
     ],
   },
@@ -68,12 +68,12 @@ export const services: {
     description: 'Website hosting, security, backups and updates for small businesses. Your site stays fast and online while you run your business.',
     tags: 'Hosting · Security · Updates',
     image: hostingImg,
-    imageAlt: '[Image: hosting and maintenance]',
+    imageAlt: 'Technician checking servers in a data centre',
     included: [
       'Fast, secure hosting and SSL certificate',
       'Daily backups and uptime monitoring',
       'Software and security updates',
-      '[X] hours of small changes each month',
+      '2 hours of small changes each month',
     ],
     deliverables: ['Hosting and domain setup', 'Monthly health report', 'Priority support by email'],
     faqs: [
@@ -88,7 +88,7 @@ export const services: {
     description: 'Local SEO, Google Business Profile and on-page SEO for small businesses. Get found by customers searching nearby.',
     tags: 'Local SEO · Google Business Profile · On-page',
     image: seoImg,
-    imageAlt: '[Image: SEO results]',
+    imageAlt: 'A search bar bridging a business and its customers: stay visible',
     included: [
       'Google Business Profile setup and optimisation',
       'Local pages for the areas you serve',
@@ -97,7 +97,7 @@ export const services: {
     ],
     deliverables: ['SEO audit and action plan', 'Optimised Google Business Profile', 'Monthly ranking and traffic report'],
     faqs: [
-      { question: 'How soon will I see results?', answer: 'Google Maps changes can show in a few weeks. Bigger ranking gains usually take [3–6] months. We won’t promise a #1 spot, and no one honest will.' },
+      { question: 'How soon will I see results?', answer: 'Google Maps changes can show in a few weeks. Bigger ranking gains usually take 3–6 months. We won’t promise a #1 spot, and no one honest will.' },
       { question: 'Do I need to write blog posts?', answer: 'Not always. For local businesses, a strong Google profile and good service pages matter more.' },
     ],
   },
@@ -108,7 +108,7 @@ export const services: {
     description: 'AI chatbots, booking assistants and lead capture for small businesses. Answer customers 24/7 and never miss a lead.',
     tags: 'Chatbots · Booking · Automations',
     image: aiImg,
-    imageAlt: '[Image: AI assistant example]',
+    imageAlt: 'Friendly AI assistant robot working on a laptop',
     included: [
       'A chat assistant trained on your services, prices and FAQs',
       'Booking or quote requests sent straight to you',

@@ -3,7 +3,7 @@ import { EMAIL } from '@/data/site';
 
 import { industries } from '@/data/industries';
 
-const budgets = ['[Under $X]', '[$X–$Y]', '[$Y+]', 'Not sure yet'];
+const budgets = ['Under €1,500', '€1,500–€4,000', '€4,000+', 'Monthly plan', 'Not sure yet'];
 const inputs: { name: string; label: string; required: boolean; type: 'text' | 'email' | 'url'; placeholder: string; auto: string; full: boolean }[] = [
   { name: 'name', label: 'Your name', required: true, type: 'text', placeholder: 'Your full name', auto: 'name', full: false },
   { name: 'email', label: 'Email', required: true, type: 'email', placeholder: 'you@yourbusiness.com', auto: 'email', full: false },

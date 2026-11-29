@@ -14,9 +14,9 @@ export const MARK_RECTS = [
 
 export const EMAIL = '[hello@yourdomain.com]';
 
-export const CITY = '[City]';
-// [Your time zone]: must be a valid IANA name, e.g. 'America/New_York' or 'Asia/Kolkata'.
-export const TIME_ZONE = 'UTC';
+export const CITY = 'Europe';
+// Must be a valid IANA time zone name.
+export const TIME_ZONE = 'Europe/Berlin';
 
 export const NAV_LINKS: { label: string; href: string; children?: { label: string; href: string }[] }[] = [
   { label: 'Home', href: withBase('/') },
@@ -36,8 +36,5 @@ export const FOOTER_LINKS = [
   { label: 'Contact', href: withBase('/contact') },
 ];
 
-export const SOCIAL_LINKS = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/[your-page]' },
-  { label: 'Instagram', href: 'https://www.instagram.com/[your-handle]' },
-  { label: 'Facebook', href: 'https://www.facebook.com/[your-page]' },
-];
+// Add your profiles here, e.g. { label: 'Instagram', href: 'https://www.instagram.com/yourhandle' }. Empty lists are hidden.
+export const SOCIAL_LINKS: { label: string; href: string }[] = [];

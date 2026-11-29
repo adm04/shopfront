@@ -1,20 +1,12 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/sections/shared/PageHero.astro';
 import NextStep from '@/components/sections/shared/NextStep.astro';
 import { about } from '@/data/pages';
-import studio from '@/assets/images/about-studio.jpg';
 ---
 
 <BaseLayout title="About" description={about.hero.intro}>
   <PageHero {...about.hero} />
-
-  <section class="bg-paper pb-24 md:pb-[120px] xl:pb-40" data-cursor="Our studio">
-    <div class="relative h-80 overflow-clip md:h-[520px] xl:h-[760px]" data-img-reveal>
-      <Image src={studio} alt="[Describe your team or workspace photo]" widths={[828, 1440, 2400]} sizes="100vw" class="absolute inset-0 size-full object-cover" />
-    </div>
-  </section>
 
   <section class="bg-paper px-5 pb-24 md:px-8 md:pb-[120px] xl:px-10 xl:pb-40" data-cursor="Our story">
     <div class="mx-auto flex max-w-[1600px] flex-col gap-6 md:flex-row md:gap-10">

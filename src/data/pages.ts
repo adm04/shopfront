@@ -3,13 +3,16 @@ import { EMAIL } from './site';
 export const about = {
   hero: {
     tag: 'About',
-    meta: '([City])',
+    meta: '(EU-based, remote)',
     lines: ['Small team,', 'local focus.'] as [string, string],
     intro: 'Shopfront helps local and small businesses look great online, get found on Google and turn visitors into customers.',
   },
   story: {
-    title: '[Your story headline: why you started Shopfront]',
-    paragraphs: ['[Story paragraph 1: who you are and where you work]', '[Story paragraph 2: who you help and why]'],
+    title: 'Good local businesses deserve websites as good as their work.',
+    paragraphs: [
+      'Shopfront is a small, EU-based team of designers and developers. We work remotely with businesses across Europe, the UK and India.',
+      'Our clients are roofers, dentists, gyms, tutors and shops: people who are great at what they do and want more customers, not more jargon. We build the website, get it found on Google, and stay on to keep it working.',
+    ],
   },
   values: [
     { title: 'Plain talk', text: 'No jargon. We explain everything in words that make sense.' },
@@ -30,14 +33,14 @@ export const servicesPage = {
 
 export const workPage = {
   tag: 'Work',
-  meta: '([Years])',
+  meta: '(Selected clients)',
   lines: ['Selected', 'work.'] as [string, string],
   intro: 'Websites, brands and growth for local and small businesses.',
 };
 
 export const privacy = {
   tag: 'Legal',
-  meta: '(Updated [date])',
+  meta: '(Updated 29 November 2026)',
   lines: ['Privacy', 'policy.'] as [string, string],
   intro: 'How Shopfront collects, uses and protects the information you share with us through this website.',
   clauses: [
@@ -51,7 +54,7 @@ export const privacy = {
     },
     {
       title: 'Cookies',
-      text: '[Describe the cookies and analytics this site uses.]',
+      text: 'This site does not use advertising or tracking cookies. It only stores a small setting in your browser so the intro animation is skipped on repeat visits.',
     },
     {
       title: 'Keeping it safe',

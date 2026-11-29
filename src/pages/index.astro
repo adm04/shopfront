@@ -10,6 +10,7 @@ import Testimonials from '@/components/sections/home/Testimonials.astro';
 import Faq from '@/components/sections/home/Faq.astro';
 import NextStep from '@/components/sections/shared/NextStep.astro';
 import Contact from '@/components/sections/home/Contact.astro';
+import { testimonialsApproved } from '@/data/home';
 ---
 
 <BaseLayout>
@@ -19,7 +20,7 @@ import Contact from '@/components/sections/home/Contact.astro';
   <Process />
   <Work />
   <Pricing />
-  <Testimonials />
+  {testimonialsApproved && <Testimonials />}
   <Faq class="bg-fog" />
   <NextStep />
   <Contact />

@@ -93,7 +93,7 @@ export const industries: {
     faqs: [
       { question: 'Do I need online checkout?', answer: 'Not always. Many showrooms do better with “reserve” or “book a visit”. We’ll help you choose.' },
       { question: 'Can my team add new products?', answer: 'Yes. You get a simple editor and a short training session.' },
-      { question: 'Can you take product photos?', answer: '[Answer: in-house or partner photographer?]' },
+      { question: 'Can you take product photos?', answer: 'Yes. We can arrange a local photographer, or work from your own photos and help you take better ones.' },
     ],
   },
   {
@@ -119,7 +119,7 @@ export const industries: {
     ],
     services: ['websites', 'brand-design', 'seo', 'ai-agents'],
     faqs: [
-      { question: 'Which platform do you use?', answer: '[Answer: e.g. Shopify, WooCommerce or custom]. We’ll recommend what fits your size and budget.' },
+      { question: 'Which platform do you use?', answer: 'Usually Shopify. For special needs we use WooCommerce or build a custom store. We’ll recommend what fits your size and budget.' },
       { question: 'Can you improve my current store instead of rebuilding?', answer: 'Often, yes. We start with a free audit and tell you what will make the biggest difference.' },
       { question: 'How do I know it’s working?', answer: 'We track sales, conversion rate and abandoned carts, and share a simple monthly report.' },
     ],
@@ -149,7 +149,7 @@ export const industries: {
     faqs: [
       { question: 'Can I update the menu myself?', answer: 'Yes. Changing a dish or price takes a minute, no tech skills needed.' },
       { question: 'Do you set up online ordering?', answer: 'We can connect your site to an ordering service, or add a simple one.' },
-      { question: 'Can you help with Instagram too?', answer: '[Answer: in scope or not?]' },
+      { question: 'Can you help with Instagram too?', answer: 'We can design post templates and link your Instagram feed to the site. Day-to-day social media management isn’t part of our packages.' },
     ],
   },
   {

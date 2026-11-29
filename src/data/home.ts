@@ -1,4 +1,4 @@
-export const heroMeta = ['Every business has a shopfront. We build its online version.', 'Brand · Web · SEO · AI agents', '[City] & remote: booking [Month Year]'];
+export const heroMeta = ['Every business has a shopfront. We build its online version.', 'Brand · Web · SEO · AI agents', 'EU-based & remote · Booking from January 2027'];
 
 export const hero = {
   headline: 'More calls, more bookings, more sales. From a website that works as hard as you do.',
@@ -12,42 +12,49 @@ export const steps = [
   { label: '04 — Ongoing', title: 'Grow & maintain', text: 'We keep it fast, secure and updated, and keep improving your results month by month.' },
 ];
 
-// Placeholder testimonials: replace with real ones (with the client's permission) before launch.
+// DRAFT wording: these clients gave positive feedback, but the quotes below are not their words yet.
+// EU law (Omnibus Directive) bans publishing invented reviews. Replace each quote with the client's
+// own words (or get their OK on this wording), then set testimonialsApproved to true to show the section.
+export const testimonialsApproved = false;
+
 export const testimonials = [
-  { quote: '[Client testimonial]', name: '[Client name]', role: '[Business name, industry]' },
-  { quote: '[Client testimonial]', name: '[Client name]', role: '[Business name, industry]' },
-  { quote: '[Client testimonial]', name: '[Client name]', role: '[Business name, industry]' },
+  { quote: 'Patients find us fast and book in a couple of taps. The new site made a real difference to our emergency calls.', name: 'Night & Day Emergency Dentist', role: 'Dental · Birmingham' },
+  { quote: 'Clear, professional and easy to use on a phone. The quote form brings us better enquiries than ever.', name: 'Watkins Flat Roofing', role: 'Roofing · Hertfordshire & London' },
+  { quote: 'Our classes and all three branches finally make sense online, and free-trial sign-ups come straight to us.', name: 'Living Well Fitness Studio', role: 'Fitness · Kolkata' },
+  { quote: 'A calm, premium store that hotels trust. Ordering samples and custom sizes is now simple.', name: 'Olive Hometex', role: 'E-commerce · Stuttgart' },
+  { quote: 'Parents can see what we offer and book a free assessment in minutes.', name: 'Propel Learning', role: 'Education · London' },
+  { quote: 'Booking is easier, and new patients tell us the website helped them choose us.', name: 'City Dental Nottingham', role: 'Dental · Nottingham' },
 ];
 
 export const included = ['A free call before any proposal', 'Mobile-first, fast websites', 'You own your site, domain and files'];
 
-// Prices are placeholders: edit `price` and `per` to set your own.
+// Prices in EUR, excluding VAT. Edit `price` and `per` to change them.
 export const plans = [
   {
     name: 'Starter',
-    term: '[X] weeks',
-    price: '[$X]',
+    term: '2–3 weeks',
+    price: '€1,490',
     per: 'one-off',
     text: 'A professional website to get you found and get the phone ringing.',
-    features: ['Up to [5] pages', 'Mobile-first design', 'Contact or quote form', 'Google Business Profile setup', 'Basic on-page SEO'],
+    features: ['Up to 5 pages', 'Mobile-first design', 'Contact or quote form', 'Google Business Profile setup', 'Basic on-page SEO'],
     cta: 'Book a free call',
     featured: false,
   },
   {
     name: 'Growth',
-    term: '[X] weeks',
-    price: '[$X]',
-    per: 'one-off + [$X]/mo',
+    term: '4–6 weeks',
+    price: '€3,490',
+    per: 'one-off + €149/mo',
     text: 'Brand, website and local SEO to win more customers in your area.',
-    features: ['Logo and brand refresh', 'Up to [10] pages', 'Online booking or quote system', 'Local SEO setup', 'Hosting and maintenance'],
+    features: ['Logo and brand refresh', 'Up to 10 pages', 'Online booking or quote system', 'Local SEO setup', 'Hosting and maintenance'],
     cta: 'Book a free call',
     featured: true,
   },
   {
     name: 'Full-service',
     term: 'Ongoing',
-    price: '[$X]',
-    per: 'per month',
+    price: '€590',
+    per: 'per month, 12-month plan',
     text: 'Everything we do, including an AI assistant, so you can focus on running the business.',
     features: ['Everything in Growth', 'AI chat and booking assistant', 'Monthly SEO work and reports', 'Unlimited small updates', 'Priority support'],
     cta: 'Book a free call',
@@ -58,11 +65,11 @@ export const plans = [
 export const faqs = [
   {
     question: 'How much does a website cost?',
-    answer: 'Most projects fall between [$X] and [$Y], depending on pages and features. You get a fixed price before we start, with no surprise invoices.',
+    answer: 'Most projects fall between €1,490 and €5,000, depending on pages and features. You get a fixed price before we start, with no surprise invoices.',
   },
   {
     question: 'How long does it take?',
-    answer: 'A typical small business website goes live in [X–Y] weeks. Bigger projects with branding or online stores take a bit longer.',
+    answer: 'A typical small business website goes live in 2–6 weeks. Bigger projects with branding or online stores take a bit longer.',
   },
   {
     question: 'Who looks after the site after launch?',
@@ -70,7 +77,7 @@ export const faqs = [
   },
   {
     question: 'When will I see results from SEO?',
-    answer: 'Google Maps improvements often show in a few weeks. Bigger ranking gains usually take [3–6] months. We report progress every month.',
+    answer: 'Google Maps improvements often show in a few weeks. Bigger ranking gains usually take 3–6 months. We report progress every month.',
   },
   {
     question: 'What can an AI agent do for my business?',
