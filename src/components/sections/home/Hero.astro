@@ -4,7 +4,7 @@ import Button from '@/components/ui/Button.astro';
 import { hero, heroMeta } from '@/data/home';
 import { Image } from 'astro:assets';
 import { withBase } from '@/utils/url';
-import pool from '@/assets/images/hero-pool.jpg';
+import heroImg from '@/assets/images/hero.jpg';
 ---
 
 <section class="relative bg-fog" data-cursor="Scroll">
@@ -47,7 +47,7 @@ import pool from '@/assets/images/hero-pool.jpg';
   <div class="relative h-[70vh] md:h-[80vh] xl:h-screen" data-cursor-dark data-expand>
     <div class="absolute inset-0 overflow-hidden" data-expand-frame>
       <div class="absolute inset-0 origin-center" data-expand-media>
-        <Image src={pool} alt="Bright blue stadium swimming pool with lane ropes stretching ahead" widths={[828, 1440, 2400]} sizes="100vw" class="absolute inset-0 size-full object-cover" />
+        <Image src={heroImg} alt="A designer planning ideas on a blue wall of sticky notes" widths={[828, 1440, 2400]} sizes="100vw" class="absolute inset-0 size-full object-cover" />
       </div>
       <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(#0000_35%,#000000c2_100%)]" aria-hidden="true"></div>
       <div class="absolute inset-x-0 bottom-0 container-x mx-auto flex max-w-[1680px] flex-col gap-4 pb-10 text-paper md:pb-14 xl:pb-20" data-reveal>

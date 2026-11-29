@@ -28,7 +28,7 @@ export const services: {
     description: 'Logo, brand identity and brand guidelines for small and local businesses. Look professional everywhere customers see you.',
     tags: 'Logo · Identity · Guidelines',
     image: brandImg,
-    imageAlt: 'Brand identity example: logo, app icon and business cards',
+    imageAlt: 'A designer drawing a logo on a tablet',
     included: [
       'A short call to learn about your business and customers',
       'Logo design, with two rounds of changes',
@@ -48,7 +48,7 @@ export const services: {
     description: 'Website design and development for small businesses. Fast, mobile-friendly sites built to bring in calls, bookings and sales.',
     tags: 'Design · Build · Mobile-first',
     image: webImg,
-    imageAlt: 'Roofing company website design on desktop',
+    imageAlt: 'Website wireframes on a laptop screen',
     included: [
       'A plan for your pages, based on what your customers ask',
       'Custom design that matches your brand',
@@ -68,7 +68,7 @@ export const services: {
     description: 'Website hosting, security, backups and updates for small businesses. Your site stays fast and online while you run your business.',
     tags: 'Hosting · Security · Updates',
     image: hostingImg,
-    imageAlt: 'Technician checking servers in a data centre',
+    imageAlt: 'Network cables in a server rack, lit in blue',
     included: [
       'Fast, secure hosting and SSL certificate',
       'Daily backups and uptime monitoring',
@@ -88,7 +88,7 @@ export const services: {
     description: 'Local SEO, Google Business Profile and on-page SEO for small businesses. Get found by customers searching nearby.',
     tags: 'Local SEO · Google Business Profile · On-page',
     image: seoImg,
-    imageAlt: 'A search bar bridging a business and its customers: stay visible',
+    imageAlt: 'Google search open on a smartphone',
     included: [
       'Google Business Profile setup and optimisation',
       'Local pages for the areas you serve',
@@ -108,7 +108,7 @@ export const services: {
     description: 'AI chatbots, booking assistants and lead capture for small businesses. Answer customers 24/7 and never miss a lead.',
     tags: 'Chatbots · Booking · Automations',
     image: aiImg,
-    imageAlt: 'Friendly AI assistant robot working on a laptop',
+    imageAlt: 'A white robot sitting calmly in a pale blue space',
     included: [
       'A chat assistant trained on your services, prices and FAQs',
       'Booking or quote requests sent straight to you',

@@ -8,12 +8,12 @@ import zoom6 from '@/assets/images/zoom-6.jpg';
 
 // The six photos that swap while the scroll-zoom section opens up.
 export const zoomImages: { src: ImageMetadata; alt: string }[] = [
-  { src: zoom1, alt: 'A glowing open door in a dark field at dusk' },
-  { src: zoom2, alt: 'Two hands meeting in a handshake under a blue sky' },
-  { src: zoom3, alt: 'Two people in knit sweaters against a deep blue sky' },
-  { src: zoom4, alt: 'Silhouette of a person in profile against a blue sky' },
-  { src: zoom5, alt: 'A single white cloud in a calm blue sky' },
-  { src: zoom6, alt: 'Blue sports court with white lines behind a chain-link fence' },
+  { src: zoom1, alt: 'A designer sketching logo lettering on tracing paper' },
+  { src: zoom2, alt: 'Watercolour wireframe sketches of website layouts' },
+  { src: zoom3, alt: 'A grid of hand-painted blue colour swatches' },
+  { src: zoom4, alt: 'Building a website on a laptop' },
+  { src: zoom5, alt: 'A team mapping the customer journey with sticky notes' },
+  { src: zoom6, alt: 'A smiling café owner standing in her coffee shop' },
 ];
 
 export const heroMeta = ['Every business has a shopfront. We build its online version.', 'Brand · Web · SEO · AI agents', 'EU-based & remote · Booking from January 2027'];

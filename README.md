@@ -75,3 +75,8 @@ Pushing to `main` triggers [.github/workflows/deploy.yml](.github/workflows/depl
 
 If you move the site to a custom domain, update `site` and remove `base` in `astro.config.mjs`.
 
+## Image credits
+
+Homepage, scroll-section and service photos are from [Unsplash](https://unsplash.com) (free under the Unsplash License), by
+Per Lööv, Kelly Sikkema, Hal Gatewood, Lucas George Wendt, Christina @ wocintechchat.com, UX Indonesia, Vitaly Gariev,
+Amper, Tyler, Solen Feyissa and Aideal Hwa.
