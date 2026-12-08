@@ -35,8 +35,9 @@ const face = 'font-family:var(--font-geist);letter-spacing:-0.065em;font-weight:
 
 <style>
   .kinetic__measure {
+    /* Anchored right so the off-screen measuring text overflows to the left, which can't cause sideways scroll. */
     position: absolute;
-    left: 0;
+    right: 0;
     top: 0;
     visibility: hidden;
     white-space: pre;

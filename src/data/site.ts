@@ -24,6 +24,7 @@ export const NAV_LINKS: { label: string; href: string; children?: { label: strin
   { label: 'Industries', href: withBase('/#industries'), children: INDUSTRY_LINKS },
   { label: 'Work', href: withBase('/work') },
   { label: 'Pricing', href: withBase('/pricing') },
+  { label: 'Blog', href: withBase('/blog') },
   { label: 'Contact', href: withBase('/contact') },
 ];
 
@@ -32,6 +33,7 @@ export const FOOTER_LINKS = [
   { label: 'Industries', href: withBase('/#industries') },
   { label: 'Work', href: withBase('/work') },
   { label: 'Pricing', href: withBase('/pricing') },
+  { label: 'Blog', href: withBase('/blog') },
   { label: 'About', href: withBase('/about') },
   { label: 'Contact', href: withBase('/contact') },
 ];

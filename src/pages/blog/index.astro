@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/shared/PageHero.astro';
+import NextStep from '@/components/sections/shared/NextStep.astro';
+import PostCard from '@/components/ui/PostCard.astro';
+import { blogPage } from '@/data/pages';
+import { getPosts } from '@/utils/posts';
+import { SITE_NAME, SITE_URL } from '@/utils/seo';
+import { withBase } from '@/utils/url';
+
+const posts = await getPosts();
+const [latest, ...rest] = posts;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `${SITE_NAME} Blog`,
+  description: blogPage.intro,
+  url: new URL(withBase('/blog'), SITE_URL).href,
+  publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    url: new URL(withBase(`/blog/${p.id}`), SITE_URL).href,
+    datePublished: p.data.date.toISOString(),
+  })),
+};
+---
+
+<BaseLayout title="Blog: websites, local SEO & AI for small businesses" description={blogPage.intro} schema={schema}>
+  <PageHero {...blogPage} />
+
+  <section class="bg-paper px-5 pt-16 pb-24 md:px-8 md:pt-20 md:pb-[120px] xl:px-10 xl:pt-24 xl:pb-40" data-cursor="Read" data-cursor-zone="[data-post-card]">
+    <div class="mx-auto flex max-w-[1600px] flex-col gap-[72px] md:gap-24">
+      {latest && <PostCard post={latest} featured />}
+      <div class="grid gap-x-4 gap-y-14 line-t pt-12 md:grid-cols-2 md:gap-y-[72px] lg:grid-cols-3 lg:gap-x-6">
+        {rest.map((post) => <PostCard post={post} />)}
+      </div>
+    </div>
+  </section>
+
+  <NextStep />
+</BaseLayout>

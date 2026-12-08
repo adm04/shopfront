@@ -28,4 +28,29 @@ const projects = defineCollection({
     }),
 });
 
-export const collections = { projects };
+const posts = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/data/posts' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string().max(80),
+      // Shown in the browser tab and Google. " | Shopfront" is added, so keep this to 48 characters.
+      seoTitle: z.string().max(48),
+      description: z.string().max(160),
+      excerpt: z.string(),
+      date: z.coerce.date(),
+      updated: z.coerce.date().optional(),
+      category: z.enum(['Guide', 'Article', 'Checklist']),
+      tags: z.array(z.string()).min(1),
+      keywords: z.array(z.string()).min(1).max(5),
+      cover: image(),
+      coverAlt: z.string(),
+      // Slugs from src/data/industries.ts and src/data/services.ts, used for related links.
+      industry: z.string().optional(),
+      services: z.array(z.string()).default([]),
+      takeaways: z.array(z.string()).max(6).default([]),
+      faqs: z.array(z.object({ question: z.string(), answer: z.string() })).max(5).default([]),
+      draft: z.boolean().default(false),
+    }),
+});
+
+export const collections = { projects, posts };

@@ -8,9 +8,17 @@ interface Props {
   class?: string;
   page?: boolean;
   items?: { question: string; answer: string }[];
+  title?: string;
+  intro?: string;
 }
 
-const { class: className, page = false, items = faqs } = Astro.props;
+const {
+  class: className,
+  page = false,
+  items = faqs,
+  title = 'Before we talk.',
+  intro = 'The questions business owners ask us most. Anything else? Just ask.',
+} = Astro.props;
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -22,8 +30,8 @@ const schema = {
   <div class:list={['mx-auto flex max-w-[1600px] flex-col xl:flex-row xl:gap-10', page ? 'gap-6 md:gap-12' : 'gap-8 pt-7']}>
     <div class="flex flex-col gap-6 xl:flex-1">
       <p class="tag">Questions</p>
-      <h2 class="type-h1" data-text-reveal="line" data-tr-blur="10" data-tr-y="28" data-tr-stagger="0.05">Before we talk.</h2>
-      <p class="type-body max-w-[340px] text-muted">The questions business owners ask us most. Anything else? Just ask.</p>
+      <h2 class="type-h1" data-text-reveal="line" data-tr-blur="10" data-tr-y="28" data-tr-stagger="0.05">{title}</h2>
+      <p class="type-body max-w-[340px] text-muted">{intro}</p>
       <a href={`mailto:${EMAIL}`} class="text-link type-small w-max">{EMAIL}</a>
     </div>
     <div class="xl:flex-[2]">
