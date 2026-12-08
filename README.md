@@ -59,7 +59,7 @@ The dev server starts at `http://localhost:4321/shopfront/`.
 | Homepage copy, packages, FAQ  | `src/data/home.ts`         |
 | Industries (one per niche)    | `src/data/industries.ts`   |
 | Services                      | `src/data/services.ts`     |
-| Case studies                  | `src/data/projects/*.md`   |
+| Case studies                  | WordPress, or `src/data/projects/*.md` |
 | Other pages (About, Work)     | `src/data/pages.ts`        |
 | Email, city, nav, socials     | `src/data/site.ts`         |
 | Site URL & base path          | `astro.config.mjs`         |
@@ -68,6 +68,35 @@ The dev server starts at `http://localhost:4321/shopfront/`.
 - **Placeholders:** Template placeholders are wrapped in `[brackets]`. Search for `[` across `src/` to find and replace them.
 - **Contact form:** Submissions open the visitor's mail client via `mailto:`. To post to a form backend instead, update `src/scripts/contact-form.ts`.
 - **Internal links:** Use `withBase()` from `src/utils/url.ts` for root-relative paths so routes and public assets respect Astro's `base` path.
+
+## WordPress (blog and case studies)
+
+Blog posts and case studies can be edited in WordPress. Before each build, `scripts/wp-sync.mjs` pulls published content from the WordPress REST API into `src/data/posts/` and `src/data/projects/` as Markdown, and downloads images into `src/assets/wp/`. If the `WP_URL` variable is not set, or WordPress has nothing published yet, the Markdown files in the repo are used as they are.
+
+### One-time setup
+
+1. **WordPress site** (a paid WordPress.com plan, or any host). Settings → Reading: turn on "Discourage search engines".
+2. **Plugins:** Advanced Custom Fields (free) and Code Snippets.
+3. **Case study post type:** ACF → Post Types → Add New. Plural label `Case Studies`, singular `Case Study`, post type key `case_study`. Under Advanced → URLs / REST API keep "Show in REST API" on (REST base `case_study`). Supports: Title, Featured image, Page attributes.
+4. **Fields:** ACF → Tools → Import → upload `wordpress/acf-fields.json`.
+5. **GitHub settings** (Settings → Secrets and variables → Actions):
+   - Variable `WP_URL`, e.g. `https://yoursite.wordpress.com`
+   - Secrets `WP_USER` and `WP_APP_PASSWORD` (WordPress: Users → Profile → Application Passwords). Only needed for step 6.
+6. **Copy the existing content in:** Actions → "Copy content into WordPress" → Run workflow. Anything already in WordPress is skipped.
+7. **Rebuild on publish:** create a GitHub fine-grained token (this repo only, "Actions: Read and write"), paste `wordpress/rebuild-on-publish.php` into a new Code Snippet, put the token in it and activate it.
+
+### Writing in WordPress
+
+| Site field | WordPress |
+| --- | --- |
+| Title, body, slug, publish date | The normal post editor |
+| Cover image and alt text | Featured image (required) |
+| Excerpt | Excerpt panel |
+| Tags | Tags |
+| SEO title, meta description, type, keywords, industry, services, takeaways, FAQs | "Shopfront: blog post" fields under the editor |
+| Case study details, results, gallery | "Shopfront: case study" fields |
+
+Changes go live 1 to 2 minutes after you publish. A nightly rebuild runs as well. Run `WP_URL=https://… npm run wp:sync` to pull WordPress content locally.
 
 ## Deployment
 

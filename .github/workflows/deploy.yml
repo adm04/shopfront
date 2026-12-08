@@ -3,7 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # WordPress starts a rebuild on publish (wordpress/rebuild-on-publish.php).
   workflow_dispatch:
+  # Nightly rebuild in case a WordPress trigger was missed. 02:30 IST.
+  schedule:
+    - cron: '0 21 * * *'
 
 permissions:
   contents: read
@@ -32,6 +36,9 @@ jobs:
 
       - name: Build site
         run: npm run build
+        env:
+          # Repository variable. Leave unset to build from the Markdown files in src/data.
+          WP_URL: ${{ vars.WP_URL }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -1,0 +1,359 @@
+[
+  {
+    "key": "group_sf_post",
+    "title": "Shopfront: blog post",
+    "fields": [
+      {
+        "key": "field_sf_post_seo_title",
+        "label": "SEO title",
+        "name": "seo_title",
+        "type": "text",
+        "instructions": "Shown in Google and the browser tab. Max 48 characters. Leave empty to use the post title.",
+        "maxlength": 48
+      },
+      {
+        "key": "field_sf_post_meta_description",
+        "label": "Meta description",
+        "name": "meta_description",
+        "type": "textarea",
+        "instructions": "Shown under the title in Google. Max 160 characters. Leave empty to use the excerpt.",
+        "maxlength": 160,
+        "rows": 2,
+        "new_lines": ""
+      },
+      {
+        "key": "field_sf_post_article_type",
+        "label": "Type",
+        "name": "article_type",
+        "type": "select",
+        "choices": {
+          "Guide": "Guide",
+          "Article": "Article",
+          "Checklist": "Checklist"
+        },
+        "default_value": "Article",
+        "return_format": "value"
+      },
+      {
+        "key": "field_sf_post_keywords",
+        "label": "Keywords",
+        "name": "keywords",
+        "type": "textarea",
+        "instructions": "One per line, up to 5.",
+        "rows": 4,
+        "new_lines": ""
+      },
+      {
+        "key": "field_sf_post_industry",
+        "label": "Industry",
+        "name": "industry",
+        "type": "select",
+        "instructions": "Links the post to an industry page.",
+        "choices": {
+          "roofing": "Roofing",
+          "dental": "Dental",
+          "furniture": "Furniture",
+          "ecommerce": "E-commerce",
+          "cafes": "Cafés",
+          "fitness": "Fitness",
+          "education": "Education"
+        },
+        "allow_null": 1,
+        "return_format": "value"
+      },
+      {
+        "key": "field_sf_post_services",
+        "label": "Related services",
+        "name": "services",
+        "type": "checkbox",
+        "choices": {
+          "brand-design": "Brand design",
+          "websites": "Websites",
+          "hosting-maintenance": "Hosting & maintenance",
+          "seo": "SEO",
+          "ai-agents": "AI agents"
+        },
+        "return_format": "value",
+        "layout": "horizontal"
+      },
+      {
+        "key": "field_sf_post_takeaways",
+        "label": "Key takeaways",
+        "name": "takeaways",
+        "type": "textarea",
+        "instructions": "One per line, up to 6.",
+        "rows": 6,
+        "new_lines": ""
+      },
+      {
+        "key": "field_sf_post_faq_1_question",
+        "label": "FAQ 1: question",
+        "name": "faq_1_question",
+        "type": "text"
+      },
+      {
+        "key": "field_sf_post_faq_1_answer",
+        "label": "FAQ 1: answer",
+        "name": "faq_1_answer",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_sf_post_faq_2_question",
+        "label": "FAQ 2: question",
+        "name": "faq_2_question",
+        "type": "text"
+      },
+      {
+        "key": "field_sf_post_faq_2_answer",
+        "label": "FAQ 2: answer",
+        "name": "faq_2_answer",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_sf_post_faq_3_question",
+        "label": "FAQ 3: question",
+        "name": "faq_3_question",
+        "type": "text"
+      },
+      {
+        "key": "field_sf_post_faq_3_answer",
+        "label": "FAQ 3: answer",
+        "name": "faq_3_answer",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_sf_post_faq_4_question",
+        "label": "FAQ 4: question",
+        "name": "faq_4_question",
+        "type": "text"
+      },
+      {
+        "key": "field_sf_post_faq_4_answer",
+        "label": "FAQ 4: answer",
+        "name": "faq_4_answer",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_sf_post_faq_5_question",
+        "label": "FAQ 5: question",
+        "name": "faq_5_question",
+        "type": "text"
+      },
+      {
+        "key": "field_sf_post_faq_5_answer",
+        "label": "FAQ 5: answer",
+        "name": "faq_5_answer",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": ""
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "post"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 1,
+    "description": ""
+  },
+  {
+    "key": "group_sf_case",
+    "title": "Shopfront: case study",
+    "fields": [
+      {
+        "key": "field_sf_case_order",
+        "label": "Order",
+        "name": "order",
+        "type": "number",
+        "instructions": "Lower numbers show first.",
+        "required": 1
+      },
+      {
+        "key": "field_sf_case_sector",
+        "label": "Sector",
+        "name": "sector",
+        "type": "text",
+        "instructions": "e.g. Coworking",
+        "required": 1
+      },
+      {
+        "key": "field_sf_case_industry",
+        "label": "Industry",
+        "name": "industry",
+        "type": "select",
+        "choices": {
+          "roofing": "Roofing",
+          "dental": "Dental",
+          "furniture": "Furniture",
+          "ecommerce": "E-commerce",
+          "cafes": "Cafés",
+          "fitness": "Fitness",
+          "education": "Education"
+        },
+        "allow_null": 1,
+        "return_format": "value"
+      },
+      {
+        "key": "field_sf_case_location",
+        "label": "Location",
+        "name": "location",
+        "type": "text",
+        "instructions": "e.g. Kolkata, India",
+        "required": 1
+      },
+      {
+        "key": "field_sf_case_url",
+        "label": "Live website",
+        "name": "url",
+        "type": "url",
+        "required": 1
+      },
+      {
+        "key": "field_sf_case_year",
+        "label": "Year",
+        "name": "year",
+        "type": "text"
+      },
+      {
+        "key": "field_sf_case_summary",
+        "label": "Summary",
+        "name": "summary",
+        "type": "textarea",
+        "rows": 2,
+        "new_lines": "",
+        "required": 1
+      },
+      {
+        "key": "field_sf_case_services",
+        "label": "Services",
+        "name": "services",
+        "type": "text",
+        "instructions": "e.g. Website · Brand",
+        "required": 1
+      },
+      {
+        "key": "field_sf_case_client",
+        "label": "Client",
+        "name": "client",
+        "type": "text",
+        "instructions": "Leave empty to use the title."
+      },
+      {
+        "key": "field_sf_case_role",
+        "label": "Our role",
+        "name": "role",
+        "type": "text",
+        "instructions": "e.g. Website design and build",
+        "required": 1
+      },
+      {
+        "key": "field_sf_case_challenge",
+        "label": "Challenge",
+        "name": "challenge",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": "",
+        "required": 1
+      },
+      {
+        "key": "field_sf_case_approach",
+        "label": "Approach",
+        "name": "approach",
+        "type": "textarea",
+        "rows": 4,
+        "new_lines": "",
+        "required": 1
+      },
+      {
+        "key": "field_sf_case_result_1_value",
+        "label": "Result 1: number",
+        "name": "result_1_value",
+        "type": "text",
+        "instructions": "Only real, client-approved numbers. e.g. +38%"
+      },
+      {
+        "key": "field_sf_case_result_1_label",
+        "label": "Result 1: label",
+        "name": "result_1_label",
+        "type": "text"
+      },
+      {
+        "key": "field_sf_case_result_2_value",
+        "label": "Result 2: number",
+        "name": "result_2_value",
+        "type": "text",
+        "instructions": ""
+      },
+      {
+        "key": "field_sf_case_result_2_label",
+        "label": "Result 2: label",
+        "name": "result_2_label",
+        "type": "text"
+      },
+      {
+        "key": "field_sf_case_result_3_value",
+        "label": "Result 3: number",
+        "name": "result_3_value",
+        "type": "text",
+        "instructions": ""
+      },
+      {
+        "key": "field_sf_case_result_3_label",
+        "label": "Result 3: label",
+        "name": "result_3_label",
+        "type": "text"
+      },
+      {
+        "key": "field_sf_case_gallery_1",
+        "label": "Gallery image 1",
+        "name": "gallery_1",
+        "type": "image",
+        "return_format": "array",
+        "preview_size": "medium"
+      },
+      {
+        "key": "field_sf_case_gallery_2",
+        "label": "Gallery image 2",
+        "name": "gallery_2",
+        "type": "image",
+        "return_format": "array",
+        "preview_size": "medium"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "case_study"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 1,
+    "description": ""
+  }
+]
