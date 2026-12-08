@@ -8,56 +8,104 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const relPath = base && path.startsWith(base) ? path.slice(base.length) || '/' : path;
 const section = withBase('/' + (relPath.split('/')[1] ?? ''));
+const current = (href: string) => (section === href ? 'page' : undefined);
 ---
 
-<header class="pointer-events-none fixed inset-x-0 top-0 z-50" data-header>
-  <div class="flex items-start px-4 pt-3.5 md:px-6 md:pt-4 xl:px-10 xl:pt-5">
-    <div class="header-slot pointer-events-auto flex h-[52px] flex-1 items-center" data-logo-slot>
+<header class="header fixed inset-x-0 top-0 z-50" data-header data-menu>
+  <div class="header__bar flex h-16 w-full items-center gap-6 px-5 md:px-8 xl:px-10">
+    <div class="flex flex-1 items-center lg:flex-none" data-logo-slot>
       <a href={withBase('/')} class="flex items-center gap-2.5" aria-label="Shopfront home" data-logo>
         <span class="logo-mark relative size-6 text-ink" data-logo-mark><LogoMark class="size-6" /></span>
         <span class="logo-word text-[20px] leading-none font-medium tracking-[-0.04em] text-ink">Shopfront</span>
       </a>
     </div>
 
-    <nav
-      class="menu pointer-events-auto relative w-[168px] shrink-0 overflow-clip rounded-[4px] bg-paper md:w-[300px] xl:w-[340px]"
-      aria-label="Main"
-      data-menu>
-      <button
-        type="button"
-        class="menu__bar flex h-[52px] w-full cursor-pointer items-center justify-between px-[18px]"
-        aria-expanded="false"
-        aria-controls="menu-panel"
-        data-menu-toggle>
-        <span class="menu__label type-small relative h-[21px] text-left" data-menu-label>
-          <span class="menu__label-closed">Menu</span>
-          <span class="menu__label-open">Close</span>
-        </span>
-        <span class="menu__burger relative h-[7px] w-5" aria-hidden="true">
-          <span class="menu__line menu__line--top" data-line-top></span>
-          <span class="menu__line menu__line--bottom" data-line-bottom></span>
-        </span>
-      </button>
-      <div id="menu-panel" class="menu__panel flex max-h-[calc(100svh-96px)] flex-col gap-7 overflow-y-auto px-[18px] py-5" data-menu-panel>
-        <ul class="menu__links flex flex-col gap-1" data-menu-links>
+    <nav class="hidden flex-1 justify-center lg:flex" aria-label="Main">
+      <ul class="desk flex items-center gap-1">
+        {
+          NAV_LINKS.map((link) => (
+            <li class="desk__item relative">
+              <a href={link.href} class="desk__link type-small flex items-center gap-1.5 rounded-[4px] px-3 py-2" aria-current={current(link.href)}>
+                {link.label}
+                {link.children && (
+                  <span class="desk__caret" aria-hidden="true">
+                    +
+                  </span>
+                )}
+              </a>
+              {link.children && (
+                <div class="desk__drop absolute top-full left-0 pt-2">
+                  <ul class="flex min-w-[240px] flex-col rounded-[4px] bg-paper p-2">
+                    {link.children.map((c) => (
+                      <li>
+                        <a href={c.href} class="type-small block rounded-[3px] px-3 py-2" aria-current={path === c.href ? 'page' : undefined}>
+                          {c.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="hidden md:flex lg:flex-none" data-cta-slot>
+      <Button label="Book a free call" href="/contact" class="header-cta" />
+    </div>
+
+    <button
+      type="button"
+      class="menu__bar -mr-2 flex h-11 cursor-pointer items-center gap-3 px-2 lg:hidden"
+      aria-expanded="false"
+      aria-controls="menu-panel"
+      aria-label="Menu"
+      data-menu-toggle>
+      <span class="menu__label type-small relative h-[21px] text-left max-[359px]:hidden" aria-hidden="true">
+        <span class="menu__label-closed">Menu</span>
+        <span class="menu__label-open">Close</span>
+      </span>
+      <span class="menu__burger relative h-[7px] w-5" aria-hidden="true">
+        <span class="menu__line menu__line--top"></span>
+        <span class="menu__line menu__line--bottom"></span>
+      </span>
+    </button>
+  </div>
+
+  <div id="menu-panel" class="menu__panel lg:hidden" data-menu-panel>
+    <div class="min-h-0">
+      <div class="flex max-h-[calc(100svh-64px)] flex-col gap-7 overflow-y-auto px-5 pt-4 pb-6 md:px-8" data-lenis-prevent>
+        <ul class="menu__links flex flex-col" data-menu-links>
           {
             NAV_LINKS.map((link) => (
-              <li>
+              <li class="line-b">
                 {link.children ? (
                   <details class="menu__group">
-                    <summary class="type-h3 flex cursor-pointer items-center justify-between" aria-current={section === link.href ? 'page' : undefined}>
+                    <summary class="type-h3 flex cursor-pointer items-center justify-between py-3" aria-current={current(link.href)}>
                       {link.label}
-                      <span class="menu__caret type-small" aria-hidden="true">+</span>
+                      <span class="menu__caret type-small" aria-hidden="true">
+                        +
+                      </span>
                     </summary>
-                    <ul class="flex flex-col gap-1 pt-2 pb-3">
-                      <li><a href={link.href} class="type-small block text-muted">All {link.label.toLowerCase()}</a></li>
+                    <ul class="flex flex-col gap-1 pb-4">
+                      <li>
+                        <a href={link.href} class="type-small block py-1.5 text-muted">
+                          All {link.label.toLowerCase()}
+                        </a>
+                      </li>
                       {link.children.map((c) => (
-                        <li><a href={c.href} class="type-small block" aria-current={path === c.href ? 'page' : undefined}>{c.label}</a></li>
+                        <li>
+                          <a href={c.href} class="type-small block py-1.5" aria-current={path === c.href ? 'page' : undefined}>
+                            {c.label}
+                          </a>
+                        </li>
                       ))}
                     </ul>
                   </details>
                 ) : (
-                  <a href={link.href} class="type-h3 block" aria-current={section === link.href ? 'page' : undefined}>
+                  <a href={link.href} class="type-h3 block py-3" aria-current={current(link.href)}>
                     {link.label}
                   </a>
                 )}
@@ -65,57 +113,107 @@ const section = withBase('/' + (relPath.split('/')[1] ?? ''));
             ))
           }
         </ul>
-        <div class="menu__contact type-label flex items-center justify-between line-t pt-3.5" data-menu-contact>
+        <Button label="Book a free call" href="/contact" class="w-full justify-center md:hidden" />
+        <div class="type-label flex flex-wrap items-center justify-between gap-2" data-menu-contact>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <p class="text-muted">{CITY} — Remote</p>
         </div>
       </div>
-    </nav>
-
-    <div class="header-slot pointer-events-auto hidden h-[52px] flex-1 justify-end md:flex" data-cta-slot>
-      <Button label="Book a free call" href="/contact" class="header-cta" />
     </div>
   </div>
 </header>
 
 <style>
-  .menu {
-    height: 52px;
+  .header {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    box-shadow: inset 0 -1px 0 rgba(37, 35, 32, 0.08);
+    transition: box-shadow 0.4s ease;
+  }
+  .header.is-open {
+    background: var(--color-paper);
     box-shadow:
-      inset 0 0 0 1px rgba(37, 35, 32, 0.07),
-      0 1px 2px rgba(37, 35, 32, 0.04),
-      0 18px 40px -18px rgba(37, 35, 32, 0.18);
-    transform-origin: 50% 0;
-    transition:
-      scale 0.9s var(--ease-swift),
-      translate 0.9s var(--ease-swift);
+      inset 0 -1px 0 rgba(37, 35, 32, 0.08),
+      0 24px 48px -24px rgba(37, 35, 32, 0.3);
   }
-  @media (max-width: 809.98px) {
-    .menu {
-      transform-origin: 100% 0;
-    }
-  }
-  .menu.is-open {
-    height: auto;
-    animation: nav-open 0.7s var(--ease-expo) backwards;
+  :global(html.is-scrolled) .header:not(.is-open) {
+    box-shadow:
+      inset 0 -1px 0 rgba(37, 35, 32, 0.08),
+      0 12px 32px -20px rgba(37, 35, 32, 0.25);
   }
 
+  /* Desktop links */
+  .desk__link {
+    transition:
+      color 0.3s ease,
+      background-color 0.3s ease;
+  }
+  .desk__link[aria-current='page'] {
+    color: var(--color-cobalt-text);
+  }
+  .desk__item:hover > .desk__link,
+  .desk__item:focus-within > .desk__link {
+    background: var(--color-fog);
+  }
+  .desk__caret {
+    transition: rotate 0.4s var(--ease-expo);
+  }
+  .desk__item:hover .desk__caret,
+  .desk__item:focus-within .desk__caret {
+    rotate: 45deg;
+  }
+  .desk__drop {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 6px;
+    transition:
+      opacity 0.25s ease,
+      translate 0.4s var(--ease-expo),
+      visibility 0s linear 0.25s;
+  }
+  .desk__item:hover > .desk__drop,
+  .desk__item:focus-within > .desk__drop {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0s;
+  }
+  .desk__drop > ul {
+    box-shadow:
+      inset 0 0 0 1px rgba(37, 35, 32, 0.07),
+      0 18px 40px -18px rgba(37, 35, 32, 0.25);
+  }
+  .desk__drop a {
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+  .desk__drop a:hover,
+  .desk__drop a:focus-visible {
+    background: var(--color-fog);
+    color: var(--color-cobalt-text);
+  }
+  .desk__drop a[aria-current='page'] {
+    color: var(--color-cobalt-text);
+  }
+
+  /* Mobile toggle */
   .menu__label > span {
     display: block;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.3s ease;
   }
   .menu__label-open {
     position: absolute;
     inset: 0;
     opacity: 0;
   }
-  .menu.is-open .menu__label-closed {
+  .header.is-open .menu__label-closed {
     opacity: 0;
   }
-  .menu.is-open .menu__label-open {
+  .header.is-open .menu__label-open {
     opacity: 1;
   }
-
   .menu__line {
     position: absolute;
     left: 0;
@@ -136,42 +234,41 @@ const section = withBase('/' + (relPath.split('/')[1] ?? ''));
     bottom: 0;
     transform-origin: 0 50%;
   }
-  .menu.is-open .menu__line--top {
+  .header.is-open .menu__line--top {
     top: 3px;
     transform: rotate(45deg);
     transform-origin: 50% 50%;
   }
-  .menu.is-open .menu__line--bottom {
+  .header.is-open .menu__line--bottom {
     bottom: 3px;
     transform: rotate(-45deg);
     transform-origin: 50% 50%;
   }
-
   @media (hover: hover) {
-    .menu:not(.is-open) .menu__bar:hover .menu__line {
+    .header:not(.is-open) .menu__bar:hover .menu__line {
       scale: 0.55 1;
-    }
-    .menu__links a {
-      transition:
-        color 0.35s ease,
-        opacity 0.35s ease,
-        translate 0.5s var(--ease-expo);
-    }
-    .menu__links:hover a {
-      opacity: 0.35;
-    }
-    .menu__links a:hover,
-    .menu__links a[aria-current='page'] {
-      opacity: 1;
-    }
-    .menu__links a:hover {
-      translate: 6px 0;
-      color: var(--color-cobalt-text);
     }
   }
 
+  /* Mobile panel */
+  .menu__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.55s var(--ease-quart),
+      visibility 0s linear 0.55s;
+  }
+  .header.is-open .menu__panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .menu__panel > div {
+    overflow: hidden;
+  }
   .menu__links [aria-current='page'] {
-    color: var(--color-cobalt);
+    color: var(--color-cobalt-text);
   }
   .menu__group summary {
     list-style: none;
@@ -185,88 +282,39 @@ const section = withBase('/' + (relPath.split('/')[1] ?? ''));
   .menu__caret {
     transition: rotate 0.4s var(--ease-expo);
   }
-
-  .menu.is-open .menu__links > li {
+  .header.is-open .menu__links > li,
+  .header.is-open [data-menu-contact] {
     animation: nav-item 0.6s var(--ease-expo) backwards;
   }
-  .menu.is-open .menu__links > li:nth-child(1) {
-    animation-delay: 0.08s;
-  }
-  .menu.is-open .menu__links > li:nth-child(2) {
-    animation-delay: 0.12s;
-  }
-  .menu.is-open .menu__links > li:nth-child(3) {
-    animation-delay: 0.16s;
-  }
-  .menu.is-open .menu__links > li:nth-child(4) {
-    animation-delay: 0.2s;
-  }
-  .menu.is-open .menu__links > li:nth-child(5) {
-    animation-delay: 0.24s;
-  }
-  .menu.is-open .menu__links > li:nth-child(6) {
-    animation-delay: 0.28s;
-  }
-  .menu.is-open .menu__contact {
-    animation: nav-item 0.6s var(--ease-expo) 0.32s backwards;
-  }
-
-  @keyframes nav-open {
-    from {
-      clip-path: inset(0 0 calc(100% - 52px) 0 round 4px);
-    }
-    to {
-      clip-path: inset(0 0 0 0 round 4px);
-    }
-  }
+  .header.is-open .menu__links > li:nth-child(1) { animation-delay: 0.06s; }
+  .header.is-open .menu__links > li:nth-child(2) { animation-delay: 0.09s; }
+  .header.is-open .menu__links > li:nth-child(3) { animation-delay: 0.12s; }
+  .header.is-open .menu__links > li:nth-child(4) { animation-delay: 0.15s; }
+  .header.is-open .menu__links > li:nth-child(5) { animation-delay: 0.18s; }
+  .header.is-open .menu__links > li:nth-child(6) { animation-delay: 0.21s; }
+  .header.is-open [data-menu-contact] { animation-delay: 0.26s; }
   @keyframes nav-item {
     from {
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(10px);
     }
-  }
-
-  .header-slot {
-    transition:
-      translate 0.9s var(--ease-swift),
-      opacity 0.7s var(--ease-swift);
-  }
-  [data-cta-slot] {
-    transition-delay: 0.06s;
-  }
-  :global(html.is-scrolled) .header-slot {
-    translate: 0 -150%;
-    opacity: 0;
-    pointer-events: none;
-  }
-  :global(html.is-scrolled) .menu:not(.is-open) {
-    scale: 0.86;
-    translate: 0 -6px;
   }
 
   .logo-mark,
   .logo-word {
-    transition: color 0.6s var(--ease-swift);
+    color: var(--color-ink);
   }
-  :global(html.logo-dark) .logo-mark,
-  :global(html.logo-dark) .logo-word {
-    color: #fff;
-  }
-  :global(.header-cta) {
-    box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.18),
-      0 14px 30px -14px rgba(0, 0, 0, 0.45) !important;
-    transition: background-color 0.6s var(--ease-swift) !important;
-  }
-  :global(html.cta-dark .header-cta) {
-    background-color: var(--color-mindaro) !important;
-    color: var(--color-ink) !important;
+  :global(.header .btn) {
+    height: 44px;
+    padding-inline: 22px;
+    box-shadow: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .menu,
-    .menu * {
+    .header,
+    .header * {
       animation: none !important;
+      transition: none !important;
     }
   }
 </style>
