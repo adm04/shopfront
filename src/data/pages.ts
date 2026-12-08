@@ -76,3 +76,10 @@ export const pricingPage = {
   },
   extras: ['Fixed price agreed up front, with no surprise invoices', 'Plain-English updates every week'],
 };
+
+export const blogPage = {
+  tag: 'Blog',
+  meta: '(Notes for local businesses)',
+  lines: ['Plain-English', 'growth notes.'] as [string, string],
+  intro: 'Practical guides on websites, local SEO and AI for small businesses. No jargon, no fluff, just what to do next.',
+};

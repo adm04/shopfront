@@ -18,7 +18,7 @@ const { plan } = Astro.props;
     <h3 class="type-h3">{plan.name}</h3>
     <p class="type-caps">{plan.term}</p>
   </div>
-  <div class="flex items-baseline gap-2.5">
+  <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
     <p class="type-price">{plan.price}</p>
     <p class:list={['type-small', plan.featured ? 'text-ink' : 'text-muted']}>{plan.per}</p>
   </div>

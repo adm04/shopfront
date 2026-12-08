@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import { withBase } from '@/utils/url';
+import { formatDate, readingTime, type Post } from '@/utils/posts';
+import { cn } from '@/utils/cn';
+
+interface Props {
+  post: Post;
+  featured?: boolean;
+  class?: string;
+}
+
+const { post, featured = false, class: className } = Astro.props;
+const p = post.data;
+---
+
+<a href={withBase(`/blog/${post.id}`)} class={cn('post-card group flex flex-col gap-5', featured && 'lg:flex-row lg:gap-10', className)} data-post-card>
+  <div class={cn('post-card__media relative h-[240px] overflow-clip rounded-[10px] bg-bone md:h-[300px]', featured && 'lg:h-[520px] lg:flex-[1.4]')} data-img-reveal>
+    <Image
+      src={p.cover}
+      alt={p.coverAlt}
+      widths={featured ? [700, 1100, 1600] : [500, 800, 1100]}
+      sizes={featured ? '(min-width: 1200px) 60vw, 100vw' : '(min-width: 1200px) 33vw, (min-width: 810px) 50vw, 100vw'}
+      class="post-card__img absolute inset-0 size-full object-cover"
+    />
+  </div>
+  <div class={cn('flex flex-col gap-3', featured && 'lg:flex-1 lg:justify-end')} data-reveal>
+    <p class="type-label flex flex-wrap items-center gap-2.5">
+      <span class="text-cobalt-text">{p.category}</span>
+      <span class="text-muted">·</span>
+      <span class="text-muted">{formatDate(p.date)}</span>
+      <span class="text-muted">·</span>
+      <span class="text-muted">{readingTime(post)}</span>
+    </p>
+    <h3 class={cn('[text-wrap:balance]', featured ? 'type-h1' : 'type-h3')} data-no-text-reveal>{p.title}</h3>
+    <p class={cn('max-w-[560px] text-muted [text-wrap:pretty]', featured ? 'type-h4' : 'type-small')}>{p.excerpt}</p>
+    <p class="type-small text-cobalt-text">Read the post →</p>
+  </div>
+</a>
+
+<style>
+  .post-card__img {
+    transition: transform 1.1s var(--ease-expo);
+  }
+  @media (hover: hover) {
+    .post-card:hover .post-card__img {
+      transform: scale(1.04);
+    }
+  }
+</style>
