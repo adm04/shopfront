@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { withBase } from '@/utils/url';
 import { formatDate, readingTime, type Post } from '@/utils/posts';
 import { cn } from '@/utils/cn';
+import { blogPage } from '@/data/pages';
 
 interface Props {
   post: Post;
@@ -34,7 +35,7 @@ const p = post.data;
     </p>
     <h3 class={cn('[text-wrap:balance]', featured ? 'type-h1' : 'type-h3')} data-no-text-reveal>{p.title}</h3>
     <p class={cn('max-w-[560px] text-muted [text-wrap:pretty]', featured ? 'type-h4' : 'type-small')}>{p.excerpt}</p>
-    <p class="type-small text-cobalt-text">Read the post →</p>
+    <p class="type-small text-cobalt-text">{blogPage.detail.readPost}</p>
   </div>
 </a>
 

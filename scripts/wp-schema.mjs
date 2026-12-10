@@ -219,6 +219,7 @@ export const pages = [
         area('faqIntro', 'FAQ intro'),
         text('helpTag', '"How we can help" label'),
         text('industryLink', 'Industry link', { instructions: '{name} is replaced with the industry name in lower case.' }),
+        text('readPost', '"Read the post" link'),
         text('keepReading', '"Keep reading" title'),
         text('allPosts', '"All posts" link'),
       ]),

@@ -23,3 +23,6 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 .compare/
+
+# Built by npm run theme
+wordpress/shopfront-theme.zip

@@ -1,5 +1,7 @@
-// Writes wordpress/acf-fields.json from scripts/wp-schema.mjs. Import it in ACF → Tools → Import.
+// ACF field groups built from scripts/wp-schema.mjs. The WordPress theme loads them itself;
+// run this file to also write wordpress/acf-fields.json for a manual ACF → Tools → Import.
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
 import { caseStudyFields, collections, pages, postFields, template } from './wp-schema.mjs';
 
 const acfType = {
@@ -65,12 +67,15 @@ const groupFor = (key, title, list, param, value, order) => ({
   description: '',
 });
 
-const groups = [
+export const acfGroups = () => [
   ...pages.map((p, i) => groupFor(p.key, `Shopfront: ${p.title}`, p.fields, 'post_template', template(p.key), i)),
   ...collections.map((c, i) => groupFor(c.key, `Shopfront: ${c.key}`, c.fields, 'post_type', c.postType, 20 + i)),
   groupFor('post', 'Shopfront: blog post', postFields, 'post_type', 'post', 30),
   groupFor('case', 'Shopfront: case study', caseStudyFields, 'post_type', 'case_study', 31),
 ];
 
-await writeFile('wordpress/acf-fields.json', JSON.stringify(groups, null, 2) + '\n');
-console.log(`wordpress/acf-fields.json: ${groups.length} field groups`);
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const groups = acfGroups();
+  await writeFile('wordpress/acf-fields.json', JSON.stringify(groups, null, 2) + '\n');
+  console.log(`wordpress/acf-fields.json: ${groups.length} field groups`);
+}

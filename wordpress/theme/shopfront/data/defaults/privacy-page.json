@@ -1,0 +1,32 @@
+{
+  "seoTitle": "Privacy policy",
+  "hero": {
+    "tag": "Legal",
+    "meta": "(Updated 29 November 2026)",
+    "line1": "Privacy",
+    "line2": "policy.",
+    "intro": "How Shopfront collects, uses and protects the information you share with us through this website."
+  },
+  "clauses": [
+    {
+      "title": "What we collect",
+      "text": "When you contact us we collect your name, email, business details and anything you choose to tell us about your project. We may also collect anonymous usage data, such as pages visited and device type, to understand how the site is used."
+    },
+    {
+      "title": "How we use it",
+      "text": "We use your details only to reply to your enquiry and, if we work together, to run the project. We never sell your data."
+    },
+    {
+      "title": "Cookies",
+      "text": "This site does not use advertising or tracking cookies. It only stores a small setting in your browser so the intro animation is skipped on repeat visits."
+    },
+    {
+      "title": "Keeping it safe",
+      "text": "Your information is stored with trusted providers and kept only as long as needed for the purpose it was collected."
+    },
+    {
+      "title": "Your rights",
+      "text": "You can ask to see, correct or delete the information we hold about you at any time by writing to {email}."
+    }
+  ]
+}

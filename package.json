@@ -11,6 +11,7 @@
     "wp:sync": "node scripts/wp-sync.mjs",
     "wp:import": "node scripts/wp-import.mjs",
     "wp:fields": "node scripts/wp-fields.mjs",
+    "theme": "node wordpress/build-theme.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro"

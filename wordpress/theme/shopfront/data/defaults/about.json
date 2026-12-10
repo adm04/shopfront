@@ -1,0 +1,41 @@
+{
+  "seoTitle": "About",
+  "hero": {
+    "tag": "About",
+    "meta": "(EU-based, remote)",
+    "line1": "Small team,",
+    "line2": "local focus.",
+    "intro": "Shopfront helps local and small businesses look great online, get found on Google and turn visitors into customers."
+  },
+  "story": {
+    "tag": "Our story",
+    "title": "Good local businesses deserve websites as good as their work.",
+    "paragraphs": [
+      "Shopfront is a small, EU-based team of designers and developers. We work remotely with businesses across Europe, the UK and India.",
+      "Our clients are roofers, dentists, gyms, tutors and shops: people who are great at what they do and want more customers, not more jargon. We build the website, get it found on Google, and stay on to keep it working."
+    ]
+  },
+  "values": {
+    "tag": "What we believe",
+    "title": "How we work with you.",
+    "intro": "Four promises we make to every business we work with.",
+    "items": [
+      {
+        "title": "Plain talk",
+        "text": "No jargon. We explain everything in words that make sense."
+      },
+      {
+        "title": "Results first",
+        "text": "Every page has one job: more calls, bookings or sales."
+      },
+      {
+        "title": "Fixed prices",
+        "text": "You know the cost before we start. No surprise invoices."
+      },
+      {
+        "title": "Here after launch",
+        "text": "We keep your site fast, safe and up to date."
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "hero": {
+    "meta": [
+      "Every business has a shopfront. We build its online version.",
+      "Brand · Web · SEO · AI agents",
+      "EU-based & remote · Booking from January 2027"
+    ],
+    "headline": "More calls, more bookings, more sales. From a website that works as hard as you do.",
+    "subtext": "We design, build and grow websites for local businesses, from roofers to cafés.",
+    "image": "images/hero.jpg",
+    "imageAlt": "A designer planning ideas on a blue wall of sticky notes",
+    "bandLabel": "Brand design · Web design & development · SEO · AI agents",
+    "bandTitle": "We design brands and build websites that bring in customers."
+  },
+  "zoom": {
+    "label": "Shopfront — EU-based studio",
+    "word1": "Brand design",
+    "word2": "Web design",
+    "images": [
+      {
+        "image": "images/zoom-1.jpg",
+        "alt": "A designer sketching logo lettering on tracing paper"
+      },
+      {
+        "image": "images/zoom-2.jpg",
+        "alt": "Watercolour wireframe sketches of website layouts"
+      },
+      {
+        "image": "images/zoom-3.jpg",
+        "alt": "A grid of hand-painted blue colour swatches"
+      },
+      {
+        "image": "images/zoom-4.jpg",
+        "alt": "Building a website on a laptop"
+      },
+      {
+        "image": "images/zoom-5.jpg",
+        "alt": "A team mapping the customer journey with sticky notes"
+      },
+      {
+        "image": "images/zoom-6.jpg",
+        "alt": "A smiling café owner standing in her coffee shop"
+      }
+    ]
+  },
+  "industries": {
+    "tag": "Industries we work with",
+    "line1": "Built for",
+    "line2": "your business.",
+    "cardLink": "See how we help"
+  },
+  "services": {
+    "tag": "Services",
+    "line1": "What we",
+    "line2": "do for you.",
+    "link": "Explore services →",
+    "button": "Learn more"
+  },
+  "process": {
+    "line1": "From call",
+    "line2": "to launch.",
+    "steps": [
+      {
+        "label": "01 — Week 1",
+        "title": "Discover",
+        "text": "A free call to learn your business, your customers and what you need the website to do."
+      },
+      {
+        "label": "02 — Weeks 2–3",
+        "title": "Design",
+        "text": "We design your brand and pages. You see progress every week and tell us what to change."
+      },
+      {
+        "label": "03 — Weeks 4–6",
+        "title": "Build & launch",
+        "text": "We build, test and launch your site, and set up Google so customers can find you."
+      },
+      {
+        "label": "04 — Ongoing",
+        "title": "Grow & maintain",
+        "text": "We keep it fast, secure and updated, and keep improving your results month by month."
+      }
+    ]
+  },
+  "work": {
+    "title": "Websites for real local businesses.",
+    "whatTag": "What we do",
+    "whatText": "Brand, websites, SEO and AI agents for local and small businesses. One team, start to finish.",
+    "availabilityTag": "Availability",
+    "availabilityText": "Booking new projects from January 2027.",
+    "link": "All work →"
+  },
+  "pricing": {
+    "tag": "Packages",
+    "line1": "Simple",
+    "line2": "packages.",
+    "includedTag": "Always included",
+    "included": [
+      "A free call before any proposal",
+      "Mobile-first, fast websites",
+      "You own your site, domain and files"
+    ],
+    "note": "Prices exclude VAT. Every project starts with a free call to see if we’re a good fit.",
+    "link": "Not sure which fits? Let’s talk →"
+  },
+  "testimonials": {
+    "show": false,
+    "tag": "Voices",
+    "line1": "In their",
+    "line2": "own words."
+  },
+  "faq": {
+    "tag": "Questions",
+    "title": "Before we talk.",
+    "intro": "The questions business owners ask us most. Anything else? Just ask.",
+    "items": [
+      {
+        "question": "How much does a website cost?",
+        "answer": "Most projects fall between €1,490 and €5,000, depending on pages and features. You get a fixed price before we start, with no surprise invoices."
+      },
+      {
+        "question": "How long does it take?",
+        "answer": "A typical small business website goes live in 2–6 weeks. Bigger projects with branding or online stores take a bit longer."
+      },
+      {
+        "question": "Who looks after the site after launch?",
+        "answer": "We can. Our maintenance plan covers hosting, security, backups, updates and small changes. Or we hand everything over to you."
+      },
+      {
+        "question": "When will I see results from SEO?",
+        "answer": "Google Maps improvements often show in a few weeks. Bigger ranking gains usually take 3–6 months. We report progress every month."
+      },
+      {
+        "question": "What can an AI agent do for my business?",
+        "answer": "It answers customer questions 24/7, books appointments, collects quote requests and sends them straight to you, so you never miss a lead."
+      }
+    ]
+  },
+  "blog": {
+    "tag": "From the blog",
+    "title": "Plain-English growth notes.",
+    "aside": "Practical guides on websites, local SEO and AI for small businesses. Read one before your next coffee goes cold.",
+    "link": "All posts →"
+  },
+  "contact": {
+    "tag": "Contact",
+    "title": "Tell us about your business. We’ll show you how to get more customers."
+  }
+}
