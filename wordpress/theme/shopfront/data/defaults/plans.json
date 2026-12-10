@@ -1,0 +1,53 @@
+[
+  {
+    "slug": "starter",
+    "name": "Starter",
+    "term": "2–3 weeks",
+    "price": "€1,490",
+    "per": "one-off",
+    "text": "A professional website to get you found and get the phone ringing.",
+    "features": [
+      "Up to 5 pages",
+      "Mobile-first design",
+      "Contact or quote form",
+      "Google Business Profile setup",
+      "Basic on-page SEO"
+    ],
+    "cta": "Book a free call",
+    "featured": false
+  },
+  {
+    "slug": "growth",
+    "name": "Growth",
+    "term": "4–6 weeks",
+    "price": "€3,490",
+    "per": "one-off + €149/mo",
+    "text": "Brand, website and local SEO to win more customers in your area.",
+    "features": [
+      "Logo and brand refresh",
+      "Up to 10 pages",
+      "Online booking or quote system",
+      "Local SEO setup",
+      "Hosting and maintenance"
+    ],
+    "cta": "Book a free call",
+    "featured": true
+  },
+  {
+    "slug": "full-service",
+    "name": "Full-service",
+    "term": "Ongoing",
+    "price": "€590",
+    "per": "per month",
+    "text": "Everything we do, including an AI assistant, so you can focus on running the business.",
+    "features": [
+      "Everything in Growth",
+      "AI chat and booking assistant",
+      "Monthly SEO work and reports",
+      "Unlimited small updates",
+      "Priority support, 12-month plan"
+    ],
+    "cta": "Book a free call",
+    "featured": false
+  }
+]

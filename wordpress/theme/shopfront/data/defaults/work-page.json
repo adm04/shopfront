@@ -1,0 +1,22 @@
+{
+  "seoTitle": "Work",
+  "hero": {
+    "tag": "Work",
+    "meta": "(Selected clients)",
+    "line1": "Selected",
+    "line2": "work.",
+    "intro": "Websites, brands and growth for local and small businesses."
+  },
+  "viewProject": "View project →",
+  "detail": {
+    "back": "← All work",
+    "visit": "Visit the live site ↗",
+    "client": "Client",
+    "location": "Location",
+    "sector": "Sector",
+    "role": "What we did",
+    "challenge": "The challenge",
+    "approach": "Our approach",
+    "results": "Results"
+  }
+}

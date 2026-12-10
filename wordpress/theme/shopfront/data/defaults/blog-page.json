@@ -1,0 +1,22 @@
+{
+  "seoTitle": "Blog: websites, local SEO & AI for small businesses",
+  "hero": {
+    "tag": "Blog",
+    "meta": "(Notes for local businesses)",
+    "line1": "Plain-English",
+    "line2": "growth notes.",
+    "intro": "Practical guides on websites, local SEO and AI for small businesses. No jargon, no fluff, just what to do next."
+  },
+  "detail": {
+    "back": "← All posts",
+    "takeaways": "Key takeaways",
+    "toc": "On this page",
+    "faqTitle": "Common questions.",
+    "faqIntro": "Short answers to what people search for on this topic.",
+    "helpTag": "How we can help",
+    "industryLink": "Websites for {name}",
+    "readPost": "Read the post →",
+    "keepReading": "Keep reading.",
+    "allPosts": "All posts →"
+  }
+}
