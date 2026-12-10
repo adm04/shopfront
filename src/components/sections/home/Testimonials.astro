@@ -1,6 +1,8 @@
 ---
 import BigTitle from '@/components/ui/BigTitle.astro';
-import { testimonials } from '@/data/home';
+import { homeContent, testimonials } from '@/data/home';
+
+const t = homeContent.testimonials;
 
 const cards: typeof testimonials = [];
 while (cards.length < 10) cards.push(...testimonials);
@@ -14,8 +16,8 @@ const mark = 'M0 24V14.4C0 6.6 3.9 1.8 11.4 0l1.3 3C8.6 4.5 6.6 7.4 6.4 11.4H12V
 <section class="overflow-clip bg-fog pt-24 pb-[72px] md:pt-[120px] md:pb-24 xl:pt-40 xl:pb-[120px]" data-cursor="Drag" data-cursor-zone="[data-deck]">
   <div class="flex flex-col items-center gap-12 xl:gap-4">
     <div class="flex w-full flex-col items-center gap-5 px-5 md:gap-6 md:px-8 xl:gap-7 xl:px-10">
-      <p class="tag">Voices</p>
-      <BigTitle lines={['In their', 'own words.']} />
+      <p class="tag">{t.tag}</p>
+      <BigTitle lines={[t.line1, t.line2]} />
     </div>
     <div class="qd-root relative h-[440px] w-full overflow-hidden md:h-[540px] xl:h-[620px]" role="region" aria-label="Client testimonials" data-deck>
       {

@@ -1,10 +1,10 @@
 import { withBase } from './url';
+import { site } from '@/data/site';
 
 export const SITE_URL = import.meta.env.SITE ?? 'https://www.example.com';
-export const SITE_NAME = 'Shopfront';
-export const DEFAULT_TITLE = 'Shopfront | Websites, SEO & AI for Local Businesses';
-export const DEFAULT_DESCRIPTION =
-  'Shopfront builds brands, websites, local SEO and AI assistants for small and local businesses. More calls, more bookings, more sales.';
+export const SITE_NAME = site.general.siteName;
+export const DEFAULT_TITLE = site.general.seoTitle;
+export const DEFAULT_DESCRIPTION = site.general.seoDescription;
 export const DEFAULT_IMAGE = '/og-image.jpg';
 
 export interface PageMeta {

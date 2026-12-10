@@ -4,6 +4,9 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import NextStep from '@/components/sections/shared/NextStep.astro';
 import { withBase } from '@/utils/url';
+import { workPage } from '@/data/pages';
+
+const t = workPage.detail;
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -17,17 +20,17 @@ interface Props {
 const { project } = Astro.props;
 const p = project.data;
 const facts = [
-  ['Client', p.client],
-  ['Location', p.location],
-  ['Sector', p.sector],
-  ['What we did', p.role],
+  [t.client, p.client],
+  [t.location, p.location],
+  [t.sector, p.sector],
+  [t.role, p.role],
 ];
 ---
 
 <BaseLayout title={p.title} description={p.summary}>
   <section class="bg-fog px-5 pt-28 pb-12 md:px-8 md:pt-[136px] md:pb-16 lg:px-10 lg:pt-40 lg:pb-20" data-cursor="Scroll">
     <div class="mx-auto flex max-w-[1600px] flex-col gap-10">
-      <a href={withBase('/work')} class="text-link type-small w-max">← All work</a>
+      <a href={withBase('/work')} class="text-link type-small w-max">{t.back}</a>
       <p class="type-label flex items-center gap-2.5">
         <span class="text-cobalt-text">{p.sector}</span>
         <span class="text-muted">·</span>
@@ -35,7 +38,7 @@ const facts = [
       </p>
       <h1 class="project-hero-title" data-text-reveal="line" data-tr-blur="8" data-tr-y="28" data-tr-stagger="0.05">{p.title}</h1>
       <p class="type-h4 max-w-[640px] text-muted" data-reveal>{p.summary}</p>
-      <a href={p.url} target="_blank" rel="noopener" class="text-link type-small w-max">Visit the live site ↗</a>
+      <a href={p.url} target="_blank" rel="noopener" class="text-link type-small w-max">{t.visit}</a>
       <dl class="grid auto-rows-fr grid-cols-2 gap-6 line-t pt-6 lg:grid-cols-4" data-reveal data-reveal-delay="0.1">
         {
           facts.map(([term, value]) => (
@@ -59,8 +62,8 @@ const facts = [
     <div class="mx-auto flex max-w-[1600px] flex-col gap-[72px]">
       {
         [
-          ['The challenge', p.challenge],
-          ['Our approach', p.approach],
+          [t.challenge, p.challenge],
+          [t.approach, p.approach],
         ].map(([label, text]) => (
           <div class="flex flex-col gap-6 line-t pt-7 md:flex-row md:gap-10">
             <p class="tag pt-0 md:flex-1">{label}</p>
@@ -74,7 +77,7 @@ const facts = [
   {p.results.length > 0 && (
   <section class="bg-fog px-5 py-[72px] md:px-8 md:py-24 lg:px-10 lg:py-[120px]" data-cursor="Results">
     <div class="mx-auto flex max-w-[1600px] flex-col gap-10">
-      <p class="tag">Results</p>
+      <p class="tag">{t.results}</p>
       <div class="flex flex-col md:flex-row">
         {
           p.results.map((r, i) => (

@@ -1,6 +1,6 @@
 ---
 import BigTitle from '@/components/ui/BigTitle.astro';
-import { steps } from '@/data/home';
+import { homeContent, steps } from '@/data/home';
 
 const offsets = [
   ['xl:w-[53%]', 'md:w-[34%]'],
@@ -15,7 +15,7 @@ const offsets = [
   data-cursor="How we work">
   <div class="pixel-edge pointer-events-none absolute inset-x-0 bottom-0 z-0 h-32 md:h-40 xl:h-48" aria-hidden="true" data-pixel-edge></div>
   <div class="relative mx-auto flex max-w-[1600px] flex-col gap-16 md:gap-12 xl:gap-[120px]">
-    <BigTitle lines={['From call', 'to launch.']} accent="text-mindaro" />
+    <BigTitle lines={[homeContent.process.line1, homeContent.process.line2]} accent="text-mindaro" />
     <div class="relative flex flex-col gap-14 md:gap-[110px] md:pt-10 xl:gap-[140px]" data-steps>
       <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true" data-process-lines></div>
       {

@@ -10,8 +10,8 @@ import { withBase } from '@/utils/url';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="Work" description={workPage.intro}>
-  <PageHero {...workPage} />
+<BaseLayout title={workPage.seoTitle} description={workPage.hero.intro}>
+  <PageHero {...workPage.hero} />
 
   <section class="bg-paper px-5 pb-24 md:px-8 md:pb-[120px] xl:px-10 xl:pb-40" data-cursor="View project" data-cursor-zone="[data-cover]">
     <div class="mx-auto flex max-w-[1600px] flex-col gap-[72px] md:gap-24 xl:gap-[120px]">
@@ -35,7 +35,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
                 <div class="flex flex-col gap-4 md:flex-1 md:pt-2">
                   <p class="type-h4 max-w-[520px] text-muted">{p.summary}</p>
                   <p class="type-small">{p.services}</p>
-                  <p class="type-small text-cobalt-text">View project →</p>
+                  <p class="type-small text-cobalt-text">{workPage.viewProject}</p>
                 </div>
               </div>
             </a>

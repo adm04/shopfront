@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import { zoomImages } from '@/data/home';
+import { homeContent, zoomImages } from '@/data/home';
+
+const t = homeContent.zoom;
 
 const START = 300;
 ---
@@ -24,9 +26,9 @@ const START = 300;
         }
       </div>
     </div>
-    <p class="zoom-label" data-zoom-top>Shopfront — EU-based studio</p>
-    <h2 class="zoom-word" data-zoom-left>Brand design</h2>
-    <h2 class="zoom-word text-cobalt-text" data-zoom-right>Web design</h2>
+    <p class="zoom-label" data-zoom-top>{t.label}</p>
+    <h2 class="zoom-word" data-zoom-left>{t.word1}</h2>
+    <h2 class="zoom-word text-cobalt-text" data-zoom-right>{t.word2}</h2>
     <p class="zoom-label tabular-nums" data-zoom-count>01 / {String(zoomImages.length).padStart(2, '0')}</p>
   </div>
 </section>

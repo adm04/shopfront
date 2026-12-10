@@ -1,0 +1,32 @@
+{
+  "seoTitle": "Services",
+  "hero": {
+    "tag": "Services",
+    "meta": "(5 services, 1 team)",
+    "line1": "Everything you",
+    "line2": "need online.",
+    "intro": "Brand, website, hosting, SEO and AI agents, all from one team. Pick one, or let us handle it all."
+  },
+  "includesLabel": "Includes",
+  "learnMore": "Learn more →",
+  "process": {
+    "tag": "How we work",
+    "title": "From first call to launch.",
+    "aside": "Four simple steps, one team, weekly updates. Most websites go live in 2–6 weeks."
+  },
+  "pricing": {
+    "tag": "Packages",
+    "title": "Three ways to start.",
+    "aside": "Prices exclude VAT. Every project starts with a free call to see if we’re a good fit."
+  },
+  "detail": {
+    "heroLine2": "for local business.",
+    "includedTag": "What’s included",
+    "includedTitle": "Everything you need, nothing you don’t.",
+    "processTag": "How we work",
+    "processTitle": "Four simple steps.",
+    "processAside": "You see progress every week, and you always know what happens next.",
+    "deliverablesTag": "Deliverables",
+    "deliverablesTitle": "What you get."
+  }
+}

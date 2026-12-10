@@ -1,6 +1,9 @@
 ---
 import Button from '@/components/ui/Button.astro';
 import { withBase } from '@/utils/url';
+import { site } from '@/data/site';
+
+const t = site.nextStep;
 
 interface Props {
   wide?: boolean;
@@ -16,14 +19,14 @@ const { wide = false } = Astro.props;
   ]}
   data-cursor="Say hello">
   <div class="mx-auto flex max-w-[1600px] flex-col gap-10">
-    <p class="tag">Next step</p>
+    <p class="tag">{t.tag}</p>
     <h2 class="next-title flex flex-col">
-      <span class="block" data-text-reveal="line" data-tr-blur="8" data-tr-y="28" data-tr-stagger="0.05">Ready for more</span>
-      <span class="block text-sky" data-text-reveal="line" data-tr-blur="8" data-tr-y="28" data-tr-stagger="0.15">customers?</span>
+      <span class="block" data-text-reveal="line" data-tr-blur="8" data-tr-y="28" data-tr-stagger="0.05">{t.line1}</span>
+      <span class="block text-sky" data-text-reveal="line" data-tr-blur="8" data-tr-y="28" data-tr-stagger="0.15">{t.line2}</span>
     </h2>
     <div class="flex flex-col items-start gap-6 md:flex-row md:items-center md:gap-8">
-      <Button label="Book a free call" href="/contact" variant="light" />
-      <a href={withBase('/contact?audit=1')} class="text-link type-small">Get a free website audit</a>
+      <Button label={site.general.ctaPrimary} href="/contact" variant="light" />
+      <a href={withBase('/contact?audit=1')} class="text-link type-small">{site.general.ctaAudit}</a>
     </div>
   </div>
 </section>

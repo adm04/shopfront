@@ -1,0 +1,131 @@
+{
+  "general": {
+    "siteName": "Shopfront",
+    "seoTitle": "Shopfront | Websites, SEO & AI for Local Businesses",
+    "seoDescription": "Shopfront builds brands, websites, local SEO and AI assistants for small and local businesses. More calls, more bookings, more sales.",
+    "email": "[hello@yourdomain.com]",
+    "city": "Europe",
+    "timeZone": "Europe/Berlin",
+    "hours": "Mon–Fri, 9:00–18:00 CET",
+    "locationText": "EU-based, working remotely with clients across Europe, the UK and India.",
+    "replyText": "We reply within one business day.",
+    "ctaPrimary": "Book a free call",
+    "ctaAudit": "Get a free website audit"
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "Services",
+      "url": "/services"
+    },
+    {
+      "label": "Industries",
+      "url": "/#industries"
+    },
+    {
+      "label": "Work",
+      "url": "/work"
+    },
+    {
+      "label": "Pricing",
+      "url": "/pricing"
+    },
+    {
+      "label": "Blog",
+      "url": "/blog"
+    },
+    {
+      "label": "Contact",
+      "url": "/contact"
+    }
+  ],
+  "footerLinks": [
+    {
+      "label": "Services",
+      "url": "/services"
+    },
+    {
+      "label": "Industries",
+      "url": "/#industries"
+    },
+    {
+      "label": "Work",
+      "url": "/work"
+    },
+    {
+      "label": "Pricing",
+      "url": "/pricing"
+    },
+    {
+      "label": "Blog",
+      "url": "/blog"
+    },
+    {
+      "label": "About",
+      "url": "/about"
+    },
+    {
+      "label": "Contact",
+      "url": "/contact"
+    }
+  ],
+  "socials": [],
+  "header": {
+    "menuLabel": "Menu",
+    "closeLabel": "Close",
+    "allPrefix": "All",
+    "remote": "Remote"
+  },
+  "footer": {
+    "sayHello": "Say hello",
+    "sayHelloText": "Book a free call and tell us about your business.",
+    "shippedTag": "Recently shipped",
+    "shippedProject": "night-and-day-emergency-dentist",
+    "tagline": "Websites, SEO & AI for local businesses",
+    "backToTop": "Back to top ↑"
+  },
+  "nextStep": {
+    "tag": "Next step",
+    "line1": "Ready for more",
+    "line2": "customers?"
+  },
+  "notFound": {
+    "seoTitle": "Page not found",
+    "heading": "This page took a different route.",
+    "text": "The link may be old or mistyped. Everything we make is one click away.",
+    "button": "Back to home",
+    "link": "See our work"
+  },
+  "form": {
+    "name": "Your name",
+    "namePlaceholder": "Your full name",
+    "email": "Email",
+    "emailPlaceholder": "you@yourbusiness.com",
+    "business": "Business name",
+    "businessPlaceholder": "Your business name",
+    "website": "Website (optional)",
+    "required": "Required",
+    "invalidEmail": "Add a valid email",
+    "industry": "Industry",
+    "industryPlaceholder": "Choose your industry",
+    "other": "Other",
+    "budget": "Budget",
+    "budgets": [
+      "Under €1,500",
+      "€1,500–€4,000",
+      "€4,000+",
+      "Monthly plan",
+      "Not sure yet"
+    ],
+    "message": "How can we help?",
+    "messagePlaceholder": "What do you need, and by when?",
+    "auditMessage": "I’d like a free website audit.",
+    "privacy": "Your details stay with us. No spam, ever.",
+    "submit": "Send enquiry",
+    "thanks": "Thank you.",
+    "thanksText": "We’ve got your note and will reply within one business day."
+  }
+}

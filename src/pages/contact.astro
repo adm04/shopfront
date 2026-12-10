@@ -3,34 +3,35 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/sections/shared/PageHero.astro';
 import ContactForm from '@/components/ui/ContactForm.astro';
 import LiveClock from '@/components/ui/LiveClock.astro';
-import { EMAIL, SOCIAL_LINKS } from '@/data/site';
+import { EMAIL, SOCIAL_LINKS, site } from '@/data/site';
+import { contactPage as t } from '@/data/pages';
 
-const intro = 'Book a free call or ask for a free website audit. Tell us a little about your business and we’ll reply within one business day.';
+const intro = t.hero.intro;
 const elsewhere = SOCIAL_LINKS;
 ---
 
-<BaseLayout title="Contact" description={intro}>
-  <PageHero tag="Contact" meta="(Reply within 1 business day)" lines={['Let’s get you', 'more customers.']} intro={intro} />
+<BaseLayout title={t.seoTitle} description={intro}>
+  <PageHero {...t.hero} />
 
   <section class="bg-fog px-5 pb-24 md:px-8 md:pb-[120px] xl:px-10 xl:pb-40" data-cursor="Say hello">
     <div class="mx-auto flex max-w-[1600px] flex-col gap-12 md:gap-16 xl:flex-row xl:gap-24">
       <div class="flex flex-col gap-10 xl:flex-1" data-reveal>
         <div class="flex flex-col gap-2.5 line-t pt-5">
-          <p class="type-label text-muted">Email</p>
+          <p class="type-label text-muted">{t.emailLabel}</p>
           <a href={`mailto:${EMAIL}`} class="text-link type-h3 w-max">{EMAIL}</a>
         </div>
         <div class="flex flex-col gap-2.5 line-t pt-5">
-          <p class="type-label text-muted">Where we are</p>
-          <p class="type-body">EU-based, working remotely with clients across Europe, the UK and India.</p>
+          <p class="type-label text-muted">{t.whereLabel}</p>
+          <p class="type-body">{site.general.locationText}</p>
         </div>
         <div class="flex flex-col gap-2.5 line-t pt-5">
-          <p class="type-label text-muted">Local time</p>
+          <p class="type-label text-muted">{t.timeLabel}</p>
           <LiveClock dot="var(--color-cobalt)" class="text-[17px] leading-[1.3] text-ink" />
-          <p class="type-small text-muted">Mon–Fri, 9:00–18:00 CET</p>
+          <p class="type-small text-muted">{site.general.hours}</p>
         </div>
         {elsewhere.length > 0 && (
         <div class="flex flex-col gap-2.5 line-t pt-5">
-          <p class="type-label text-muted">Elsewhere</p>
+          <p class="type-label text-muted">{t.elsewhereLabel}</p>
           <div class="flex items-center gap-5">
             {
               elsewhere.map((l) => (

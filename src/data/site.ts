@@ -1,42 +1,27 @@
+// Site settings. Content comes from src/data/content/settings.json (filled from WordPress at build time).
+import settings from './content/settings.json';
 import { industries } from './industries';
 import { SERVICE_LINKS } from './services';
 import { withBase } from '@/utils/url';
 
-const INDUSTRY_LINKS = industries.map((i) => ({ label: i.name, href: withBase(`/industries/${i.slug}`) }));
+type Link = { label: string; url: string };
 
-export const MARK_RECTS = [
-  [6, 2, 16, 4, 'right', 'scaleX', 0],
-  [2, 6, 4, 4, 'top', 'scaleY', 1],
-  [6, 10, 12, 4, 'left', 'scaleX', 1],
-  [18, 14, 4, 4, 'top', 'scaleY', 2],
-  [2, 18, 16, 4, 'right', 'scaleX', 2],
-] as const;
-
-export const EMAIL = '[hello@yourdomain.com]';
-
-export const CITY = 'Europe';
+export const site = settings;
+export const EMAIL = settings.general.email;
+export const CITY = settings.general.city;
 // Must be a valid IANA time zone name.
-export const TIME_ZONE = 'Europe/Berlin';
+export const TIME_ZONE = settings.general.timeZone;
 
-export const NAV_LINKS: { label: string; href: string; children?: { label: string; href: string }[] }[] = [
-  { label: 'Home', href: withBase('/') },
-  { label: 'Services', href: withBase('/services'), children: SERVICE_LINKS },
-  { label: 'Industries', href: withBase('/#industries'), children: INDUSTRY_LINKS },
-  { label: 'Work', href: withBase('/work') },
-  { label: 'Pricing', href: withBase('/pricing') },
-  { label: 'Blog', href: withBase('/blog') },
-  { label: 'Contact', href: withBase('/contact') },
-];
+const INDUSTRY_LINKS = industries.map((i) => ({ label: i.name, href: withBase(`/industries/${i.slug}`) }));
+const children = (url: string) => (url === '/services' ? SERVICE_LINKS : url === '/#industries' ? INDUSTRY_LINKS : undefined);
 
-export const FOOTER_LINKS = [
-  { label: 'Services', href: withBase('/services') },
-  { label: 'Industries', href: withBase('/#industries') },
-  { label: 'Work', href: withBase('/work') },
-  { label: 'Pricing', href: withBase('/pricing') },
-  { label: 'Blog', href: withBase('/blog') },
-  { label: 'About', href: withBase('/about') },
-  { label: 'Contact', href: withBase('/contact') },
-];
+export const NAV_LINKS: { label: string; href: string; children?: { label: string; href: string }[] }[] = (settings.nav as Link[]).map((l) => ({
+  label: l.label,
+  href: withBase(l.url),
+  children: children(l.url),
+}));
+export const FOOTER_LINKS = (settings.footerLinks as Link[]).map((l) => ({ label: l.label, href: withBase(l.url) }));
+export const SOCIAL_LINKS = (settings.socials as Link[]).map((l) => ({ label: l.label, href: l.url }));
 
-// Add your profiles here, e.g. { label: 'Instagram', href: 'https://www.instagram.com/yourhandle' }. Empty lists are hidden.
-export const SOCIAL_LINKS: { label: string; href: string }[] = [];
+// Replaces {name}-style placeholders in editable text.
+export const fill = (text: string, vars: Record<string, string>) => text.replace(/\{(\w+)\}/g, (m, k: string) => vars[k] ?? m);

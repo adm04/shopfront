@@ -1,5 +1,5 @@
 import gsap from 'gsap';
-import { MARK_RECTS } from '@/data/site';
+import { MARK_RECTS } from '@/data/mark';
 import { ease } from './lib/ease';
 import { isDarkAt, prefersReducedMotion, visible } from './lib/dom';
 import { getLenis, lockScroll, scrollToTop } from './smooth-scroll';
