@@ -1,18 +1,19 @@
 ---
-import { EMAIL } from '@/data/site';
+import { EMAIL, site } from '@/data/site';
 
 import { industries } from '@/data/industries';
 
-const budgets = ['Under €1,500', '€1,500–€4,000', '€4,000+', 'Monthly plan', 'Not sure yet'];
+const t = site.form;
+const budgets = t.budgets;
 const inputs: { name: string; label: string; required: boolean; type: 'text' | 'email' | 'url'; placeholder: string; auto: string; full: boolean }[] = [
-  { name: 'name', label: 'Your name', required: true, type: 'text', placeholder: 'Your full name', auto: 'name', full: false },
-  { name: 'email', label: 'Email', required: true, type: 'email', placeholder: 'you@yourbusiness.com', auto: 'email', full: false },
-  { name: 'business', label: 'Business name', required: false, type: 'text', placeholder: 'Your business name', auto: 'organization', full: false },
-  { name: 'website', label: 'Website (optional)', required: false, type: 'url', placeholder: 'https://', auto: 'url', full: false },
+  { name: 'name', label: t.name, required: true, type: 'text', placeholder: t.namePlaceholder, auto: 'name', full: false },
+  { name: 'email', label: t.email, required: true, type: 'email', placeholder: t.emailPlaceholder, auto: 'email', full: false },
+  { name: 'business', label: t.business, required: false, type: 'text', placeholder: t.businessPlaceholder, auto: 'organization', full: false },
+  { name: 'website', label: t.website, required: false, type: 'url', placeholder: 'https://', auto: 'url', full: false },
 ];
 ---
 
-<form class="cf relative w-full" novalidate data-contact-form data-email={EMAIL}>
+<form class="cf relative w-full" novalidate data-contact-form data-email={EMAIL} data-audit={t.auditMessage}>
   <div class="cf-grid">
     {
       inputs.map((f) => (
@@ -22,7 +23,7 @@ const inputs: { name: string; label: string; required: boolean; type: 'text' | '
               {f.label}
               {f.required && ' *'}
             </span>
-            <i>{f.name === 'email' ? 'Add a valid email' : 'Required'}</i>
+            <i>{f.name === 'email' ? t.invalidEmail : t.required}</i>
           </span>
           <input name={f.name} type={f.type} class="cf-input" placeholder={f.placeholder} autocomplete={f.auto} />
           <span class="cf-line" aria-hidden="true" />
@@ -30,29 +31,29 @@ const inputs: { name: string; label: string; required: boolean; type: 'text' | '
       ))
     }
     <label class="cf-field cf-full" data-field="industry">
-      <span class="cf-label"><span>Industry</span></span>
+      <span class="cf-label"><span>{t.industry}</span></span>
       <select name="industry" class="cf-input cf-select">
-        <option value="">Choose your industry</option>
+        <option value="">{t.industryPlaceholder}</option>
         {industries.map((i) => <option>{i.name}</option>)}
-        <option>Other</option>
+        <option>{t.other}</option>
       </select>
       <span class="cf-line" aria-hidden="true" />
     </label>
-    <div class="cf-field cf-full" role="group" aria-label="Budget">
-      <span class="cf-label"><span>Budget</span></span>
+    <div class="cf-field cf-full" role="group" aria-label={t.budget}>
+      <span class="cf-label"><span>{t.budget}</span></span>
       <div class="cf-chips" data-chips="single">
         {budgets.map((s) => <button type="button" class="cf-chip" aria-pressed="false">{s}</button>)}
       </div>
     </div>
     <label class="cf-field cf-full" data-field="message">
-      <span class="cf-label"><span>How can we help?</span></span>
-      <textarea name="message" class="cf-input" rows="1" placeholder="What do you need, and by when?"></textarea>
+      <span class="cf-label"><span>{t.message}</span></span>
+      <textarea name="message" class="cf-input" rows="1" placeholder={t.messagePlaceholder}></textarea>
       <span class="cf-line" aria-hidden="true"></span>
     </label>
     <div class="cf-foot cf-full">
-      <span class="max-w-[300px] text-[13px] leading-[1.4] text-muted">Your details stay with us. No spam, ever.</span>
+      <span class="max-w-[300px] text-[13px] leading-[1.4] text-muted">{t.privacy}</span>
       <button type="submit" class="cf-submit">
-        <span class="cf-roll"><span>Send enquiry</span><span aria-hidden="true">Send enquiry</span></span>
+        <span class="cf-roll"><span>{t.submit}</span><span aria-hidden="true">{t.submit}</span></span>
         <span class="cf-arrow" aria-hidden="true">→</span>
       </button>
     </div>
@@ -61,8 +62,8 @@ const inputs: { name: string; label: string; required: boolean; type: 'text' | '
     <span class="cf-check" aria-hidden="true">
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 11.5l4.5 4.5L18 6.5" stroke="#252320" stroke-width="1.6"></path></svg>
     </span>
-    <p class="text-[40px] leading-[1.05] tracking-[-0.04em]">Thank you.</p>
-    <p class="max-w-[420px] text-[17px] leading-[1.5] text-muted">We’ve got your note and will reply within one business day.</p>
+    <p class="text-[40px] leading-[1.05] tracking-[-0.04em]">{t.thanks}</p>
+    <p class="max-w-[420px] text-[17px] leading-[1.5] text-muted">{t.thanksText}</p>
   </div>
 </form>
 

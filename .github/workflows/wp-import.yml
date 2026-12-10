@@ -1,6 +1,6 @@
 name: Copy content into WordPress
 
-# Run once from the Actions tab after WordPress is set up. Skips anything already there.
+# Run once from the Actions tab after WordPress is set up (README → WordPress). Skips anything already there.
 on:
   workflow_dispatch:
 

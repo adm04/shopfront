@@ -1,7 +1,10 @@
 ---
 import LogoMark from '@/components/ui/LogoMark.astro';
 import Button from '@/components/ui/Button.astro';
-import { CITY, EMAIL, NAV_LINKS } from '@/data/site';
+import { CITY, EMAIL, NAV_LINKS, site } from '@/data/site';
+
+const t = site.header;
+const name = site.general.siteName;
 import { withBase } from '@/utils/url';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -14,9 +17,9 @@ const current = (href: string) => (section === href ? 'page' : undefined);
 <header class="header fixed inset-x-0 top-0 z-50" data-header data-menu>
   <div class="header__bar flex h-16 w-full items-center gap-6 px-5 md:px-8 xl:px-10">
     <div class="flex flex-1 items-center lg:flex-none" data-logo-slot>
-      <a href={withBase('/')} class="flex items-center gap-2.5" aria-label="Shopfront home" data-logo>
+      <a href={withBase('/')} class="flex items-center gap-2.5" aria-label={`${name} home`} data-logo>
         <span class="logo-mark relative size-6 text-ink" data-logo-mark><LogoMark class="size-6" /></span>
-        <span class="logo-word text-[20px] leading-none font-medium tracking-[-0.04em] text-ink">Shopfront</span>
+        <span class="logo-word text-[20px] leading-none font-medium tracking-[-0.04em] text-ink">{name}</span>
       </a>
     </div>
 
@@ -53,7 +56,7 @@ const current = (href: string) => (section === href ? 'page' : undefined);
     </nav>
 
     <div class="hidden md:flex lg:flex-none" data-cta-slot>
-      <Button label="Book a free call" href="/contact" class="header-cta" />
+      <Button label={site.general.ctaPrimary} href="/contact" class="header-cta" />
     </div>
 
     <button
@@ -61,11 +64,11 @@ const current = (href: string) => (section === href ? 'page' : undefined);
       class="menu__bar -mr-2 flex h-11 cursor-pointer items-center gap-3 px-2 lg:hidden"
       aria-expanded="false"
       aria-controls="menu-panel"
-      aria-label="Menu"
+      aria-label={t.menuLabel}
       data-menu-toggle>
       <span class="menu__label type-small relative h-[21px] text-left max-[359px]:hidden" aria-hidden="true">
-        <span class="menu__label-closed">Menu</span>
-        <span class="menu__label-open">Close</span>
+        <span class="menu__label-closed">{t.menuLabel}</span>
+        <span class="menu__label-open">{t.closeLabel}</span>
       </span>
       <span class="menu__burger relative h-[7px] w-5" aria-hidden="true">
         <span class="menu__line menu__line--top"></span>
@@ -92,7 +95,7 @@ const current = (href: string) => (section === href ? 'page' : undefined);
                     <ul class="flex flex-col gap-1 pb-4">
                       <li>
                         <a href={link.href} class="type-small block py-1.5 text-muted">
-                          All {link.label.toLowerCase()}
+                          {t.allPrefix} {link.label.toLowerCase()}
                         </a>
                       </li>
                       {link.children.map((c) => (
@@ -113,10 +116,10 @@ const current = (href: string) => (section === href ? 'page' : undefined);
             ))
           }
         </ul>
-        <Button label="Book a free call" href="/contact" class="w-full justify-center md:hidden" />
+        <Button label={site.general.ctaPrimary} href="/contact" class="w-full justify-center md:hidden" />
         <div class="type-label flex flex-wrap items-center justify-between gap-2" data-menu-contact>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          <p class="text-muted">{CITY} — Remote</p>
+          <p class="text-muted">{CITY} — {t.remote}</p>
         </div>
       </div>
     </div>

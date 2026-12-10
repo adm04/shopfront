@@ -5,6 +5,9 @@ import Button from '@/components/ui/Button.astro';
 
 import { services } from '@/data/services';
 import { withBase } from '@/utils/url';
+import { homeContent } from '@/data/home';
+
+const t = homeContent.services;
 
 const previews = await Promise.all(services.map((s) => getImage({ src: s.image, width: 720 })));
 ---
@@ -12,9 +15,9 @@ const previews = await Promise.all(services.map((s) => getImage({ src: s.image, 
 <section class="relative bg-fog" data-cursor="What we do" data-services>
   <div class="container-x mx-auto flex max-w-[1680px] flex-col gap-12 pt-10 pb-24 md:pb-[120px] xl:gap-[88px] xl:pb-[200px]">
     <div class="flex flex-col items-center gap-5 md:gap-6 xl:gap-7">
-      <p class="tag">Services</p>
-      <BigTitle lines={['What we', 'do for you.']} />
-      <a href={withBase('/services')} class="text-link type-small">Explore services →</a>
+      <p class="tag">{t.tag}</p>
+      <BigTitle lines={[t.line1, t.line2]} />
+      <a href={withBase('/services')} class="text-link type-small">{t.link}</a>
     </div>
 
     <ul class="line-b" data-services-list>
@@ -38,7 +41,7 @@ const previews = await Promise.all(services.map((s) => getImage({ src: s.image, 
             </div>
             <div class="hidden h-px w-[200px] shrink-0 md:block xl:w-[280px]" data-media-slot />
             <div class="service-row__btn hidden md:block">
-              <Button label="Learn more" href={`/services/${s.slug}`} variant="secondary" />
+              <Button label={t.button} href={`/services/${s.slug}`} variant="secondary" />
             </div>
           </li>
         ))

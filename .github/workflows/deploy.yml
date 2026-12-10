@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  # WordPress starts a rebuild on publish (wordpress/rebuild-on-publish.php).
+  # WordPress starts a rebuild on publish (wordpress/shopfront.php).
   workflow_dispatch:
   # Nightly rebuild in case a WordPress trigger was missed. 02:30 IST.
   schedule:

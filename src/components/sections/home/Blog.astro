@@ -3,6 +3,9 @@ import PostCard from '@/components/ui/PostCard.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
 import { getPosts } from '@/utils/posts';
 import { withBase } from '@/utils/url';
+import { homeContent } from '@/data/home';
+
+const t = homeContent.blog;
 
 const posts = (await getPosts()).slice(0, 3);
 ---
@@ -11,11 +14,11 @@ const posts = (await getPosts()).slice(0, 3);
   posts.length > 0 && (
     <section id="blog" class="bg-paper px-5 py-[88px] md:px-8 md:py-28 xl:px-10 xl:py-[140px]" data-cursor="Read" data-cursor-zone="[data-post-card]">
       <div class="mx-auto flex max-w-[1600px] flex-col gap-12 md:gap-16">
-        <SectionHead tag="From the blog" title="Plain-English growth notes." aside="Practical guides on websites, local SEO and AI for small businesses. Read one before your next coffee goes cold." />
+        <SectionHead tag={t.tag} title={t.title} aside={t.aside} />
         <div class="grid gap-x-4 gap-y-14 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-6">
           {posts.map((post, i) => <PostCard post={post} class={i === 2 ? 'md:max-lg:hidden' : undefined} />)}
         </div>
-        <a href={withBase('/blog')} class="text-link type-small w-max">All posts →</a>
+        <a href={withBase('/blog')} class="text-link type-small w-max">{t.link}</a>
       </div>
     </section>
   )

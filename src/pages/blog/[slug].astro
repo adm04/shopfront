@@ -7,6 +7,10 @@ import Faq from '@/components/sections/home/Faq.astro';
 import PostCard from '@/components/ui/PostCard.astro';
 import { services } from '@/data/services';
 import { industries } from '@/data/industries';
+import { blogPage } from '@/data/pages';
+import { fill } from '@/data/site';
+
+const t = blogPage.detail;
 import { formatDate, getPosts, readingTime, type Post } from '@/utils/posts';
 import { SITE_NAME, SITE_URL } from '@/utils/seo';
 import { withBase } from '@/utils/url';
@@ -58,7 +62,7 @@ const schema = [
 <BaseLayout title={p.seoTitle} description={p.description} image={og.src} schema={schema}>
   <section class="bg-fog px-5 pt-28 pb-12 md:px-8 md:pt-[136px] md:pb-16 lg:px-10 lg:pt-40 lg:pb-20" data-cursor="Scroll">
     <div class="mx-auto flex max-w-[1600px] flex-col gap-8">
-      <a href={withBase('/blog')} class="text-link type-small w-max">← All posts</a>
+      <a href={withBase('/blog')} class="text-link type-small w-max">{t.back}</a>
       <p class="type-label flex flex-wrap items-center gap-2.5">
         <span class="text-cobalt-text">{p.category}</span>
         <span class="text-muted">·</span>
@@ -88,7 +92,7 @@ const schema = [
         {
           p.takeaways.length > 0 && (
             <div class="flex flex-col gap-4 rounded-[10px] bg-fog p-6">
-              <p class="tag">Key takeaways</p>
+              <p class="tag">{t.takeaways}</p>
               <ul class="type-small flex flex-col gap-3">
                 {p.takeaways.map((t) => (
                   <li class="flex gap-3">
@@ -102,8 +106,8 @@ const schema = [
         }
         {
           toc.length > 0 && (
-            <nav class="flex flex-col gap-4 max-lg:hidden" aria-label="On this page">
-              <p class="tag">On this page</p>
+            <nav class="flex flex-col gap-4 max-lg:hidden" aria-label={t.toc}>
+              <p class="tag">{t.toc}</p>
               <ol class="type-small flex flex-col gap-2.5 line-t pt-4">
                 {toc.map((h, i) => (
                   <li class="flex gap-3">
@@ -125,18 +129,18 @@ const schema = [
     </div>
   </section>
 
-  {p.faqs.length > 0 && <Faq class="bg-fog pt-20 md:pt-28 xl:pt-[140px]" page items={p.faqs} title="Common questions." intro="Short answers to what people search for on this topic." />}
+  {p.faqs.length > 0 && <Faq class="bg-fog pt-20 md:pt-28 xl:pt-[140px]" page items={p.faqs} title={t.faqTitle} intro={t.faqIntro} />}
 
   {
     (relatedServices.length > 0 || industry) && (
       <section class="bg-paper px-5 py-16 md:px-8 md:py-20 lg:px-10" data-cursor="Explore">
         <div class="mx-auto flex max-w-[1600px] flex-col gap-8 md:flex-row md:gap-10">
-          <p class="tag md:flex-1">How we can help</p>
+          <p class="tag md:flex-1">{t.helpTag}</p>
           <ul class="flex flex-col line-t md:flex-[2]">
             {industry && (
               <li class="line-b">
                 <a href={withBase(`/industries/${industry.slug}`)} class="related-row type-h3 flex items-center justify-between gap-6 py-5">
-                  <span>Websites for {industry.name.toLowerCase()}</span>
+                  <span>{fill(t.industryLink, { name: industry.name.toLowerCase() })}</span>
                   <span aria-hidden="true">→</span>
                 </a>
               </li>
@@ -160,8 +164,8 @@ const schema = [
       <section class="bg-fog px-5 py-[88px] md:px-8 md:py-28 lg:px-10 lg:py-[140px]" data-cursor="Read" data-cursor-zone="[data-post-card]">
         <div class="mx-auto flex max-w-[1600px] flex-col gap-12">
           <div class="flex items-end justify-between gap-6">
-            <h2 class="type-h1">Keep reading.</h2>
-            <a href={withBase('/blog')} class="text-link type-small shrink-0">All posts →</a>
+            <h2 class="type-h1">{t.keepReading}</h2>
+            <a href={withBase('/blog')} class="text-link type-small shrink-0">{t.allPosts}</a>
           </div>
           <div class="grid gap-x-4 gap-y-14 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-6">
             {related.map((r) => <PostCard post={r} />)}

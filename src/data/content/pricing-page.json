@@ -1,0 +1,23 @@
+{
+  "seoTitle": "Pricing",
+  "hero": {
+    "tag": "Pricing",
+    "meta": "(Three ways to start)",
+    "line1": "Clear scope,",
+    "line2": "honest prices.",
+    "intro": "Three simple packages with a fixed price agreed before we start. Not sure which fits? Book a free call."
+  },
+  "packages": {
+    "tag": "Packages",
+    "title": "Three ways to start.",
+    "aside": "Prices exclude VAT. Every project starts with a free call to see if we’re a good fit."
+  },
+  "included": {
+    "tag": "Always included",
+    "title": "Whichever way you start.",
+    "extras": [
+      "Fixed price agreed up front, with no surprise invoices",
+      "Plain-English updates every week"
+    ]
+  }
+}

@@ -2,9 +2,9 @@
 import KineticWordmark from '@/components/ui/KineticWordmark.astro';
 import Button from '@/components/ui/Button.astro';
 import { hero, heroMeta } from '@/data/home';
+import { site } from '@/data/site';
 import { Image } from 'astro:assets';
 import { withBase } from '@/utils/url';
-import heroImg from '@/assets/images/hero.jpg';
 ---
 
 <section class="relative bg-fog" data-cursor="Scroll">
@@ -24,7 +24,7 @@ import heroImg from '@/assets/images/hero.jpg';
         <div class="hero-blob absolute left-1/2" data-blob></div>
       </div>
       <div class="relative mix-blend-multiply">
-        <KineticWordmark text="Shopfront" color="var(--color-cobalt)" />
+        <KineticWordmark text={site.general.siteName} color="var(--color-cobalt)" />
       </div>
     </div>
 
@@ -37,8 +37,8 @@ import heroImg from '@/assets/images/hero.jpg';
       <div class="flex flex-col gap-6 md:w-[520px] xl:w-[440px]">
         <p class="type-body text-muted">{hero.subtext}</p>
         <div class="flex flex-wrap items-center gap-6">
-          <Button label="Book a free call" href="/contact" />
-          <a href={withBase('/contact?audit=1')} class="text-link type-small">Get a free website audit</a>
+          <Button label={site.general.ctaPrimary} href="/contact" />
+          <a href={withBase('/contact?audit=1')} class="text-link type-small">{site.general.ctaAudit}</a>
         </div>
       </div>
     </div>
@@ -47,12 +47,12 @@ import heroImg from '@/assets/images/hero.jpg';
   <div class="relative h-[70vh] md:h-[80vh] xl:h-screen" data-cursor-dark data-expand>
     <div class="absolute inset-0 overflow-hidden" data-expand-frame>
       <div class="absolute inset-0 origin-center" data-expand-media>
-        <Image src={heroImg} alt="A designer planning ideas on a blue wall of sticky notes" widths={[828, 1440, 2400]} sizes="100vw" class="absolute inset-0 size-full object-cover" />
+        <Image src={hero.image} alt={hero.imageAlt} widths={[828, 1440, 2400]} sizes="100vw" class="absolute inset-0 size-full object-cover" />
       </div>
       <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(#0000_35%,#000000c2_100%)]" aria-hidden="true"></div>
       <div class="absolute inset-x-0 bottom-0 container-x mx-auto flex max-w-[1680px] flex-col gap-4 pb-10 text-paper md:pb-14 xl:pb-20" data-reveal>
-        <p class="type-label text-mindaro">Brand design · Web design &amp; development · SEO · AI agents</p>
-        <h2 class="type-h1 max-w-[900px] [text-wrap:balance]">We design brands and build websites that bring in customers.</h2>
+        <p class="type-label text-mindaro">{hero.bandLabel}</p>
+        <h2 class="type-h1 max-w-[900px] [text-wrap:balance]">{hero.bandTitle}</h2>
       </div>
     </div>
   </div>

@@ -20,7 +20,7 @@ export function initContactForms() {
       );
     });
 
-    if (new URLSearchParams(location.search).has('audit')) textarea.value = 'I’d like a free website audit.';
+    if (new URLSearchParams(location.search).has('audit')) textarea.value = form.dataset.audit ?? '';
 
     textarea.addEventListener('input', () => {
       textarea.style.height = 'auto';
