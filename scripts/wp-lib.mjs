@@ -1,7 +1,10 @@
 // Shared helpers for wp-sync.mjs and wp-import.mjs.
 
 export const WP_URL = process.env.WP_URL?.replace(/\/+$/, '');
-export const api = (route) => `${WP_URL}/wp-json/wp/v2/${route}`;
+// WP_URL is the site address (https://site.com), or a full REST base such as
+// https://public-api.wordpress.com/wp/v2/sites/site.wordpress.com for free WordPress.com sites.
+const base = WP_URL?.includes('/wp/v2') ? WP_URL : `${WP_URL}/wp-json/wp/v2`;
+export const api = (route) => `${base}/${route}`;
 
 const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
 export const text = (html = '') =>

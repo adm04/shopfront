@@ -72,9 +72,13 @@ const helpers = {
   },
 };
 
+// Posts and case studies need a cover. Without a featured image they are left out, with a warning.
 async function featured(item) {
   const m = item._embedded?.['wp:featuredmedia']?.[0];
-  if (!m?.source_url) throw new Error(`[wp-sync] "${item.slug}" has no featured image. Every post and case study needs one.`);
+  if (!m?.source_url) {
+    console.warn(`[wp-sync] "${item.slug}" has no featured image, so it is left out. Add one in WordPress.`);
+    return null;
+  }
   return { src: `../../assets/wp/${await download(m.source_url)}`, alt: m.alt_text || text(item.title.rendered) };
 }
 
@@ -140,6 +144,7 @@ async function syncProjects() {
   for (const [i, p] of items.entries()) {
     const a = p.acf || {};
     const cover = await featured(p);
+    if (!cover) continue;
     const gallery = [];
     for (const g of [a.gallery_1, a.gallery_2]) {
       const m = await media(g);
@@ -167,6 +172,7 @@ async function syncProjects() {
     };
     files.push([`${p.slug}.md`, frontmatter(data)]);
   }
+  if (!files.length) return console.warn('[wp-sync] No usable case studies, keeping the Markdown case studies.');
   await replaceMarkdown('src/data/projects', files);
   console.log(`[wp-sync] ${files.length} case studies`);
 }
@@ -182,6 +188,7 @@ async function syncPosts() {
     const excerpt = text(p.excerpt.rendered).replace(/\s*\[…\]$/, '');
     const tags = (p._embedded?.['wp:term'] || []).flat().filter((t) => t.taxonomy === 'post_tag').map((t) => t.name);
     const cover = await featured(p);
+    if (!cover) continue;
     const keywords = lines(a.keywords);
     const data = {
       title: fit(title, 80, 'Title', slug),
@@ -202,6 +209,7 @@ async function syncPosts() {
     };
     files.push([`${slug}.md`, frontmatter(data) + '\n' + (await markdown(p.content.rendered)) + '\n']);
   }
+  if (!files.length) return console.warn('[wp-sync] No usable posts, keeping the Markdown posts.');
   await replaceMarkdown('src/data/posts', files);
   console.log(`[wp-sync] ${files.length} posts`);
 }

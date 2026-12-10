@@ -7,7 +7,7 @@ import path from 'node:path';
 import { parse } from 'yaml';
 import { marked } from 'marked';
 import { collections, pages, template } from './wp-schema.mjs';
-import { WP_URL, toAcf } from './wp-lib.mjs';
+import { WP_URL, api, toAcf } from './wp-lib.mjs';
 
 const { WP_USER, WP_APP_PASSWORD } = process.env;
 if (!WP_URL || !WP_USER || !WP_APP_PASSWORD) {
@@ -18,7 +18,7 @@ const auth = 'Basic ' + Buffer.from(`${WP_USER}:${WP_APP_PASSWORD.replace(/\s/g,
 
 async function wp(route, { method = 'GET', body, headers = {} } = {}) {
   const json = body && !(body instanceof Buffer);
-  const res = await fetch(`${WP_URL}/wp-json/wp/v2/${route}`, {
+  const res = await fetch(api(route), {
     method,
     headers: { Authorization: auth, ...(json && { 'Content-Type': 'application/json' }), ...headers },
     body: json ? JSON.stringify(body) : body,
